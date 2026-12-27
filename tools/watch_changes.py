@@ -1,0 +1,365 @@
+#!/usr/bin/env python3
+"""
+[CHANGE WATCH - 2026-12-27] NEW FILE. Looks every day, all year, for changes to timetables the app ALREADY has. (tools/check_timetables.py
+looks for next year's timetable; this one looks for mid-month changes, monthly timetables and files that are about to run out.)
+It only reads: it changes no timetable and sends nothing to the mosques.
+
+Three checks, for every mosque that is switched on in mosques/mosques.json:
+  1. TIMES TODAY. The times shown on the mosque's website are compared with the app's times for today. A difference is reported when the
+     page clearly shows today's times (at least 4 of the app's 6 start times are on it) and shows iqama times (at least one matches),
+     but one or more of the app's iqama times for Fajr, Dhuhr, Asr or Isha is not there. To avoid false alarms:
+       - the app's time for yesterday or tomorrow also counts as a match (a page that is updated late or early);
+       - start times may differ by up to two minutes; they are only used to recognise that the page shows today;
+       - Dhuhr is not compared on Fridays (Jumu'ah), and Maghrib never is (many pages write "+5" or "sunset");
+       - it is reported only when the same difference is there on two checks in a row, and then only once.
+     Many websites draw their times with JavaScript, so when the page itself has none, it is opened in Chrome (already installed on
+     GitHub's machines) and read again. Without Chrome that step is skipped. The report lists what still could not be read.
+  2. TIMETABLE FILES. PDFs and pictures that look like timetables are remembered by address and content. A new one, or the same address with
+     different content (a corrected timetable), is reported. New files are also saved in the folder given by --save, so that they can be
+     read without visiting the website.
+  3. RUNNING OUT. The last day the app has times for, when that is less than --days-left days away. Reported once per mosque and last day.
+
+What was seen before is kept in the --state file (GitHub's cache). The first time a mosque's files are seen they are only remembered.
+
+Run by .github/workflows/check-timetables.yml, or locally:  python3 tools/watch_changes.py --state watch-state.json --out changes.md
+Needs only Python 3.9+ (no extra packages).
+"""
+import argparse
+import concurrent.futures
+import datetime
+import hashlib
+import html
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import threading
+import urllib.parse
+import urllib.request
+import zoneinfo
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import check_timetables as base  # fetch, parse and the word lists are shared, so both checks read websites the same way
+
+DOCUMENT = re.compile(r"\.(pdf|png|jpe?g|webp)$", re.I)
+TIMETABLE_WORDS = re.compile(r"time[\s_-]*table|prayer|salah|salat|namaz|jama|ramadan|ramadhan|ramzan", re.I)
+MONTH_NAME = re.compile(r"(?<![a-z])(january|february|march|april|may|june|july|august|september|october|november|december"
+                        r"|jan|feb|mar|apr|jun|jul|aug|sept?|oct|nov|dec)(?![a-z])", re.I)
+NOT_A_TIMETABLE = re.compile(r"logo|icon|favicon|banner|avatar|placeholder|sprite|qr[_-]?code|donat|appeal|hall|area|internal|interior|sponsor|cropped", re.I)
+CLOCK = re.compile(r"(?<![\d:.])(\d{1,2})\s?[:.]\s?(\d{2})(?![\d])")
+MAX_FILES = 12               # per mosque and day
+MAX_BYTES = 12_000_000
+SMALL_PICTURE = 40_000       # pictures smaller than this are buttons and logos, not timetables
+CHROME = shutil.which("google-chrome") or shutil.which("chromium") or shutil.which("chromium-browser")
+CHROME_SLOTS = threading.Semaphore(3)  # browsers open at the same time
+STARTS = ("fajr", "sunrise", "dhuhr", "asr", "magrib", "isha")
+IQAMAS = (("Fajr", "fajr_jamat"), ("Dhuhr", "dhuhr_jamat"), ("Asr", "asr_jamat"), ("Isha", "isha_jamat"))
+
+
+def clock_values(text):
+    """Every clock time in a text, as minutes in a 12-hour day, so 18:30, 6:30 pm and 06.30 are the same."""
+    return {(int(h) % 12) * 60 + int(m) for h, m in CLOCK.findall(text) if int(h) < 24 and int(m) < 60}
+
+
+def parts(value):
+    """'13:15/13:45' -> both times. Anything that is not a time is left out."""
+    return [(int(h) % 12) * 60 + int(m) for h, m in re.findall(r"(\d{1,2}):(\d{2})", value or "")]
+
+
+class Timetables:
+    """The app's times for a mosque, across year files."""
+
+    def __init__(self, root, location):
+        self.root, self.location, self.years = root, location or "", {}
+
+    def day(self, date):
+        if date.year not in self.years:
+            path = os.path.join(self.root, self.location, f"year{date.year:04d}data.json")
+            try:
+                with open(path, encoding="utf-8-sig") as f:
+                    data = json.load(f)
+                # The 2024-04-29 placeholder files do not hold the mosque's own times.
+                real = not str(data.get("timestamp", "")).startswith(base.PLACEHOLDER_STAMP)
+                self.years[date.year] = (data.get("times") or {}) if real else {}
+            except Exception:
+                self.years[date.year] = {}
+        return self.years[date.year].get(date.isoformat())
+
+    def last_day(self, today):
+        """The last day of the unbroken run of days from today, or None when there is nothing for today."""
+        d = today
+        while self.day(d) and (d - today).days < 400:
+            d += datetime.timedelta(1)
+        return d - datetime.timedelta(1) if d > today else None
+
+
+def compare_times(tables, today, pages):
+    """Returns (result, differences). result: 'same', 'different', 'starts only', 'other times' or 'no times'."""
+    row = tables.day(today)
+    if not row:
+        return "no timetable", []
+    near = [r for r in (tables.day(today - datetime.timedelta(1)), row, tables.day(today + datetime.timedelta(1))) if r]
+    starts = [parts(row.get(k)) for k in STARTS]
+    best = ("no times", [])
+    order = ["no times", "other times", "starts only", "different", "same"]
+    for url, page_html in pages:
+        visible, _ = base.parse(page_html)
+        # Some websites keep the times in a script on the page, so the whole source is tried when the visible text has none.
+        for text in (visible, page_html):
+            shown = clock_values(text)
+            if len(shown) < 5:
+                continue
+            # A start time may differ by a minute or two between two tables for the same city.
+            found = sum(1 for s in starts if s and any((s[0] + d) % 720 in shown for d in (0, 1, -1, 2, -2)))
+            if found < 4:
+                result = ("other times", [])
+            else:
+                missing, matched = [], 0
+                for label, key in IQAMAS:
+                    if key == "dhuhr_jamat" and today.weekday() == 4:
+                        continue
+                    allowed = [t for r in near for t in parts(r.get(key))]
+                    # An iqama that equals a start time proves nothing, as the start time is on the page anyway.
+                    if not allowed or any(t in [s[0] for s in starts if s] for t in parts(row.get(key))):
+                        continue
+                    if any(t in shown for t in allowed):
+                        matched += 1
+                    else:
+                        missing.append(f"{label} iqama {row.get(key)}")
+                result = ("same", []) if not missing else (("different", missing) if matched else ("starts only", []))
+                result = (result[0], [f"{m}" for m in result[1]] + ([url] if result[1] else []))
+            if order.index(result[0]) > order.index(best[0]):
+                best = result
+            if result[0] in ("same", "different"):
+                break
+    return best
+
+
+def drawn(address):
+    """The page's HTML after its JavaScript has run, or '' when Chrome is not there or the page does not finish."""
+    if not CHROME:
+        return ""
+    with CHROME_SLOTS, tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
+        try:
+            done = subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-first-run", "--mute-audio", f"--user-data-dir={profile}",
+                                   "--window-size=1300,2500", "--virtual-time-budget=15000", "--dump-dom", address],
+                                  capture_output=True, timeout=60, env={**os.environ, "TZ": "Europe/London"})
+            return done.stdout.decode("utf-8", errors="replace")
+        except (subprocess.TimeoutExpired, OSError):
+            return ""
+
+
+def candidate_files(pages):
+    """Addresses of PDFs and pictures that look like timetables, without the smaller copies WordPress makes."""
+    found = {}
+    for url, page_html in pages:
+        _, links = base.parse(page_html)
+        on_timetable_page = bool(base.PAGE_WORDS.search(urllib.parse.urlparse(url).path))
+        for href, label in links:
+            address = urllib.parse.urljoin(url, html.unescape(href)).split("#")[0]
+            parsed = urllib.parse.urlparse(address)
+            path = urllib.parse.unquote(parsed.path)
+            if parsed.scheme not in ("http", "https") or not DOCUMENT.search(path):
+                continue
+            name = path.rsplit("/", 1)[-1]
+            words = name + " " + label
+            if NOT_A_TIMETABLE.search(words):
+                continue
+            is_pdf = path.lower().endswith(".pdf")
+            if not (TIMETABLE_WORDS.search(words) or MONTH_NAME.search(words) or (on_timetable_page and (is_pdf or "upload" in path.lower()))):
+                continue
+            key = re.sub(r"-\d{2,4}x\d{2,4}(?=\.\w+$)", "", parsed.scheme + "://" + parsed.netloc + parsed.path)
+            found.setdefault(key, address)
+    return list(found.items())[:MAX_FILES]
+
+
+def is_old(key, today):
+    """True when the address says the file was uploaded more than two months ago (WordPress keeps files in /<year>/<month>/)."""
+    m = re.search(r"/(20\d\d)/(\d\d)/", key)
+    return bool(m) and (today.year - int(m[1])) * 12 + today.month - int(m[2]) > 2
+
+
+def download(address):
+    req = urllib.request.Request(urllib.parse.quote(address, safe=":/?&=%#+,;~@!$'()*"), headers={"User-Agent": base.USER_AGENT})
+    with urllib.request.urlopen(req, timeout=base.TIMEOUT) as r:
+        return r.read(MAX_BYTES)
+
+
+def look_at(root, today, mosque):
+    """Everything the website shows about one mosque today."""
+    result = {"opened": False, "error": "", "times": "not opened", "different": [], "files": {}, "last": None}
+    tables = Timetables(root, mosque.get("DataLocation"))
+    result["last"] = tables.last_day(today)
+    website = (mosque.get("Website") or "").strip()
+    if not website:
+        result["error"] = "no website"
+        return result
+    try:
+        home_url, home_html = base.fetch(website)
+    except Exception as e:
+        result["error"] = type(e).__name__ + (f" {e.code}" if getattr(e, "code", None) else "")
+        return result
+    result["opened"] = True
+    pages, wanted = [(home_url, home_html)], []
+    host = urllib.parse.urlparse(home_url).netloc.replace("www.", "")
+    for href, label in base.parse(home_html)[1]:
+        address = urllib.parse.urljoin(home_url, html.unescape(href)).split("#")[0]
+        parsed = urllib.parse.urlparse(address)
+        if parsed.netloc.replace("www.", "") == host and base.PAGE_WORDS.search(parsed.path + " " + label) \
+                and not DOCUMENT.search(parsed.path) and address not in wanted and address != home_url:
+            wanted.append(address)
+    for address in wanted[:base.MAX_EXTRA_PAGES]:
+        try:
+            pages.append(base.fetch(address))
+        except Exception:
+            pass
+    result["times"], result["different"] = compare_times(tables, today, pages)
+    if result["times"] in ("no times", "other times", "starts only"):
+        # The home page, then the first timetable page, as a visitor sees them.
+        for address, _ in pages[:2]:
+            page_html = drawn(address)
+            if not page_html:
+                continue
+            pages.append((address, page_html))
+            times, different = compare_times(tables, today, [(address, page_html)])
+            if times in ("same", "different") or (times == "starts only" and result["times"] != "starts only") \
+                    or (times == "other times" and result["times"] == "no times"):
+                result["times"], result["different"], result["drawn"] = times, different, True
+            if times in ("same", "different"):
+                break
+    for key, address in candidate_files(pages):
+        try:
+            body = download(address)
+        except Exception:
+            continue
+        if not key.lower().endswith(".pdf") and len(body) < SMALL_PICTURE:
+            continue
+        result["files"][key] = (hashlib.sha256(body).hexdigest(), body)
+    return result
+
+
+def link(address):
+    return "<" + urllib.parse.quote(address, safe=":/?&=%#+,;~") + ">"
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--root", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+    ap.add_argument("--state", default="", help="file that remembers what earlier runs saw")
+    ap.add_argument("--out", default="")
+    ap.add_argument("--alert", default="", help="file to ADD the news to; left alone when there is none")
+    ap.add_argument("--save", default="", help="folder for the new timetable files")
+    ap.add_argument("--days-left", type=int, default=10)
+    args = ap.parse_args()
+    today = datetime.datetime.now(zoneinfo.ZoneInfo("Europe/London")).date()
+
+    with open(os.path.join(args.root, "mosques", "mosques.json"), encoding="utf-8-sig") as f:
+        mosques = [m for m in json.load(f)["mosques"] if m.get("Active") and m.get("DataLocation")]
+    state = {}
+    if args.state and os.path.exists(args.state):
+        try:
+            with open(args.state, encoding="utf-8") as f:
+                state = json.load(f)
+        except Exception:
+            state = {}
+
+    with concurrent.futures.ThreadPoolExecutor(8) as pool:
+        results = list(pool.map(lambda m: look_at(args.root, today, m), mosques))
+
+    def name(m):
+        return base.plain(m.get("Name", "").split(" - ")[0].split(" – ")[0])
+
+    different, waiting, files, ending, coverage = [], [], [], [], {}
+    for m, r in sorted(zip(mosques, results), key=lambda z: name(z[0])):
+        place = m["DataLocation"]
+        old = state.setdefault(place, {})
+        kind = "no timetable" if r["last"] is None else (r["times"] if r["opened"] else "not opened")
+        coverage.setdefault(kind, []).append(name(m) + (f" ({r['error']})" if r["error"] else "") + (" [Chrome]" if r.get("drawn") else ""))
+
+        # 1. Times today: reported on the second check in a row with the same prayers different, then not again until that changes.
+        prayers = [d.split(" ")[0] for d in r["different"][:-1]]
+        if r["times"] == "different":
+            text = f"| {name(m)} | {', '.join(r['different'][:-1])} | {link(r['different'][-1])} |"
+            if old.get("different") == prayers and old.get("day") != today.isoformat():
+                if old.get("told") != prayers:
+                    different.append(text)
+                    old["told"] = prayers
+            elif old.get("told") != prayers:
+                waiting.append(text)
+            if old.get("different") != prayers:
+                old["day"] = today.isoformat()
+            old["different"] = prayers
+        elif r["times"] == "same":
+            for k in ("different", "day", "told"):
+                old.pop(k, None)
+
+        # 2. Timetable files.
+        if r["opened"]:
+            known = old.get("files")
+            remembered = dict(known or {})
+            for key, (digest, body) in r["files"].items():
+                if known is not None and remembered.get(key) != digest and (key in remembered or not is_old(key, today)):
+                    what = "changed" if key in remembered else "new"
+                    saved = ""
+                    if args.save:
+                        os.makedirs(os.path.join(args.save, place), exist_ok=True)
+                        saved = re.sub(r"[^\w.-]+", "_", urllib.parse.unquote(key.rsplit("/", 1)[-1]))[-90:]
+                        with open(os.path.join(args.save, place, saved), "wb") as f:
+                            f.write(body)
+                    files.append(f"| {name(m)} | {what} | {link(key)} |")
+                remembered[key] = digest
+            old["files"] = remembered
+
+        # 3. Running out.
+        if r["last"] is None:
+            ends = "no times for today"
+        elif (r["last"] - today).days < args.days_left:
+            ends = r["last"].isoformat()
+        else:
+            ends = ""
+        # A mosque without any timetable for today is in the report below, not in the alert: it is not news.
+        if ends and r["last"] and old.get("ends") != ends:
+            ending.append(f"| {name(m)} | {ends} |")
+        old["ends"] = ends
+
+    news = []
+    if different:
+        news += ["", "### The website shows different times today", "", "The app's iqama time is not on the mosque's page. Seen on two checks in a row.", "",
+                 "| Mosque | The app has | Page |", "|---|---|---|"] + different
+    if files:
+        news += ["", "### New or changed timetable files", "", "Some will be posters rather than timetables.", "", "| Mosque | | File |", "|---|---|---|"] + files
+    if ending:
+        news += ["", "### Timetables about to run out", "", "| Mosque | Last day in the app |", "|---|---|"] + ending
+
+    out = [f"# Changes to timetables in the app - check of {today.isoformat()}", ""] + (news or ["Nothing new."])
+    if waiting:
+        out += ["", "### Different today, reported if it is still so at the next check", "", "| Mosque | The app has | Page |", "|---|---|---|"] + waiting
+    out += ["", "### What could be compared today", ""]
+    for k, label in (("same", "Times on the website match the app"), ("different", "Times differ"), ("starts only", "Only start times on the website"),
+                     ("other times", "Times found, but not today's"), ("no times", "No times in the page itself (drawn with JavaScript, or a picture)"),
+                     ("no timetable", "No timetable for today in the app"), ("not opened", "Website not opened")):
+        if coverage.get(k):
+            out.append(f"* **{label}: {len(coverage[k])}** - {', '.join(coverage[k])}")
+    watched = sum(1 for r in results if r["files"])
+    out += ["", f"Timetable files are being watched for {watched} mosques ({sum(len(r['files']) for r in results)} files).", ""]
+    report = "\n".join(out)
+    print(report)
+
+    if args.state:
+        with open(args.state, "w", encoding="utf-8") as f:
+            json.dump(state, f, indent=1)
+    if args.alert and news:
+        with open(args.alert, "a", encoding="utf-8") as f:
+            f.write("\n".join(news) + "\n")
+    for path, mode in ((args.out, "w"), (os.environ.get("GITHUB_STEP_SUMMARY"), "a")):
+        if path:
+            with open(path, mode, encoding="utf-8") as f:
+                f.write(report + "\n")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
