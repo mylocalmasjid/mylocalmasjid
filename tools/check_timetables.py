@@ -14,11 +14,18 @@ How it decides
     My-Masjid, Masjidal and others) is named too, as those often carry the whole year.
   * Websites that cannot be opened, or mosques without one, are listed so they can be checked by hand.
 
-Run by .github/workflows/check-timetables.yml (by hand, and every Monday from December to February), or locally:
+[DAILY CHECK - 2026-12-27] Three additions, so a daily run is useful:
+  * Stand-ins: timetables made from last year's pattern, not from the mosque, are listed in tools/stand-in-timetables.json. Those
+    mosques are still checked, so the stand-in can be replaced. Take a mosque off that list once its real timetable is uploaded.
+  * Part-year timetables (fewer days than the year has, e.g. January only) are still checked too, for the missing months.
+  * "New since the last check": with --seen FILE, links found before are remembered there, and only new ones go in that section.
+
+Run by .github/workflows/check-timetables.yml (by hand, and every day from December to February), or locally:
   python3 tools/check_timetables.py --year 2027 --out report.md
 Needs only Python 3.9+ (no extra packages).
 """
 import argparse
+import calendar
 import concurrent.futures
 import datetime
 import html
@@ -180,17 +187,33 @@ def plain(text):
     return re.sub(r"[<>\[\]`|*_]", " ", text).replace("@", "(at)")
 
 
-def repo_status(root, location, year):
+def stand_ins(root, year):
+    """[DAILY CHECK - 2026-12-27] The DataLocations whose timetable for the year is only a stand-in (an estimate)."""
+    path = os.path.join(root, "tools", "stand-in-timetables.json")
+    if not os.path.exists(path):
+        return set()
+    with open(path, encoding="utf-8-sig") as f:
+        return set(json.load(f).get(str(year), []))
+
+
+def repo_status(root, location, year, estimated=()):
     path = os.path.join(root, location or "", f"year{year:04d}data.json")
     if not location or not os.path.exists(path):
         return "missing", ""
     try:
         with open(path, encoding="utf-8-sig") as f:
-            stamp = str(json.load(f).get("timestamp", ""))
+            data = json.load(f)
+        stamp = str(data.get("timestamp", ""))
+        days = len(data.get("times") or {})
     except Exception:
         return "unreadable", ""
     if stamp.startswith(PLACEHOLDER_STAMP):
         return "placeholder", stamp
+    # [DAILY CHECK - 2026-12-27] A stand-in or a part-year file is in the app, but the mosque's own timetable is still wanted.
+    if location in estimated:
+        return "stand-in", stamp
+    if days < (366 if calendar.isleap(year) else 365):
+        return f"part-year ({days} days)", stamp
     return "ready", stamp
 
 
@@ -200,14 +223,16 @@ def main():
     ap.add_argument("--year", type=int, default=today.year + 1 if today.month >= 10 else today.year)
     ap.add_argument("--root", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
     ap.add_argument("--out", default="")
+    ap.add_argument("--seen", default="", help="file that remembers the links found by earlier runs")
     args = ap.parse_args()
 
     with open(os.path.join(args.root, "mosques", "mosques.json"), encoding="utf-8-sig") as f:
         mosques = [m for m in json.load(f)["mosques"] if m.get("Active")]
 
+    estimated = stand_ins(args.root, args.year)
     rows = []
     for m in mosques:
-        status, stamp = repo_status(args.root, m.get("DataLocation"), args.year)
+        status, stamp = repo_status(args.root, m.get("DataLocation"), args.year, estimated)
         rows.append({"m": m, "status": status, "stamp": stamp})
 
     need = [r for r in rows if r["status"] != "ready"]
@@ -222,10 +247,47 @@ def main():
     not_yet = [r for r in need if r["web"]["opened"] and not (r["web"]["links"] or r["web"]["text"])]
     by_hand = [r for r in need if not r["web"]["opened"]]
     ready = [r for r in rows if r["status"] == "ready"]
+    in_app = [r for r in rows if r["status"] == "stand-in" or r["status"].startswith("part-year")]
+
+    # [DAILY CHECK - 2026-12-27] What was not there last time. A mosque whose website failed to open keeps its earlier links.
+    seen = {}
+    if args.seen and os.path.exists(args.seen):
+        try:
+            with open(args.seen, encoding="utf-8") as f:
+                seen = json.load(f)
+        except Exception:
+            seen = {}
+    before = seen.get(str(args.year))
+    now = dict(before or {})
+    fresh = []
+    for r in published:
+        key = r["m"].get("DataLocation") or name(r)
+        found = r["web"]["links"] or ["(text only)"]
+        new = [u for u in found if u not in now.get(key, [])]
+        if new:
+            fresh.append((r, new))
+        now[key] = now.get(key, []) + new
+    if args.seen:
+        seen[str(args.year)] = now
+        with open(args.seen, "w", encoding="utf-8") as f:
+            json.dump(seen, f, indent=1)
 
     out = [f"# {args.year} timetables - check of {today.isoformat()}", "",
            f"{len(rows)} mosques shown in the app: **{len(ready)} ready**, **{len(published)} may have published {args.year}** "
            f"(check the links), {len(not_yet)} not yet on their website, {len(by_hand)} to check by hand.", ""]
+
+    out += [f"{len(in_app)} of those are in the app already as a stand-in or for part of the year.", ""]
+    out += ["## New since the last check", ""]
+    if before is None:
+        out += ["This is the first check that remembers its results, so everything is listed below. The next one shows only what is new here.", ""]
+    elif not fresh:
+        out += ["Nothing new.", ""]
+    else:
+        out += ["| Mosque | In the app | New |", "|---|---|---|"]
+        for r, new in sorted(fresh, key=lambda z: name(z[0])):
+            bits = [f"<{urllib.parse.quote(u, safe=':/?&=%#+,;~')}>" if u.startswith("http") else plain(r["web"]["text"][0])[:140] for u in new[:4]]
+            out.append(f"| {name(r)} | {r['status']} | {' '.join(bits)} |")
+        out.append("")
 
     out += [f"## May have published {args.year} - check these first", "", "| Mosque | In the app | What was found |", "|---|---|---|"]
     for r in sorted(published, key=name):

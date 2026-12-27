@@ -1,7 +1,8 @@
 # [TIMETABLE WATCH - 2026-12-26] NEW FILE. Checks every mosque's website for the new year's timetable and shows the list on
 # the run's own page: Actions tab > open the latest run (tools/check_timetables.py does the work; it changes nothing in the repository).
 #   By hand:       Actions tab > "Check for new timetables" > Run workflow (leave the year empty for the coming / current year).
-#   By itself:     every Monday morning in December, January and February.
+#   By itself:     every morning in December, January and February. [DAILY CHECK - 2026-12-27] Was every Monday.
+#   New finds:     the report starts with "New since the last check". What was found before is kept in GitHub's own cache.
 # To stop it: delete this file, or Actions > "Check for new timetables" > ... > Disable workflow.
 name: Check for new timetables
 on:
@@ -12,7 +13,7 @@ on:
         required: false
         default: ''
   schedule:
-    - cron: '23 6 * 12,1,2 1'
+    - cron: '23 6 * 12,1,2 *'
 permissions:
   contents: read
 jobs:
@@ -21,6 +22,12 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      # [DAILY CHECK - 2026-12-27] Brings back the links found by the last run, and saves the new list when the job ends.
+      - uses: actions/cache@v4
+        with:
+          path: seen-links.json
+          key: timetable-links-${{ github.run_id }}
+          restore-keys: timetable-links-
       - name: Check the mosque websites
         env:
           YEAR: ${{ inputs.year }}
@@ -30,4 +37,4 @@ jobs:
             YEAR=$(date +%Y)
             if [ "$(date +%-m)" -ge 10 ]; then YEAR=$((YEAR + 1)); fi
           fi
-          python3 tools/check_timetables.py --year "$YEAR" --out report.md
+          python3 tools/check_timetables.py --year "$YEAR" --out report.md --seen seen-links.json
