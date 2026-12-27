@@ -11,7 +11,8 @@ Three checks, for every mosque that is switched on in mosques/mosques.json:
        - the app's time for yesterday or tomorrow also counts as a match (a page that is updated late or early);
        - Dhuhr is not compared on Fridays (Jumu'ah), and Maghrib never is (many pages write "+5" or "sunset");
        - it is reported only when the same difference is there on two checks in a row, and then only once.
-     Websites that draw their times with JavaScript only cannot be read this way; the report lists them.
+     Many websites draw their times with JavaScript, so when the page itself has none, it is opened in Chrome (already installed on
+     GitHub's machines) and read again. Without Chrome that step is skipped. The report lists what still could not be read.
   2. TIMETABLE FILES. PDFs and pictures that look like timetables are remembered by address and content. A new one, or the same address with
      different content (a corrected timetable), is reported. New files are also saved in the folder given by --save, so that they can be
      read without visiting the website.
@@ -30,7 +31,11 @@ import html
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
+import tempfile
+import threading
 import urllib.parse
 import urllib.request
 import zoneinfo
@@ -47,6 +52,8 @@ CLOCK = re.compile(r"(?<![\d:.])(\d{1,2})\s?[:.]\s?(\d{2})(?![\d])")
 MAX_FILES = 12               # per mosque and day
 MAX_BYTES = 12_000_000
 SMALL_PICTURE = 40_000       # pictures smaller than this are buttons and logos, not timetables
+CHROME = shutil.which("google-chrome") or shutil.which("chromium") or shutil.which("chromium-browser")
+CHROME_SLOTS = threading.Semaphore(3)  # browsers open at the same time
 STARTS = ("fajr", "sunrise", "dhuhr", "asr", "magrib", "isha")
 IQAMAS = (("Fajr", "fajr_jamat"), ("Dhuhr", "dhuhr_jamat"), ("Asr", "asr_jamat"), ("Isha", "isha_jamat"))
 
@@ -129,6 +136,20 @@ def compare_times(tables, today, pages):
     return best
 
 
+def drawn(address):
+    """The page's HTML after its JavaScript has run, or '' when Chrome is not there or the page does not finish."""
+    if not CHROME:
+        return ""
+    with CHROME_SLOTS, tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
+        try:
+            done = subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-first-run", "--mute-audio", f"--user-data-dir={profile}",
+                                   "--window-size=1300,2500", "--virtual-time-budget=15000", "--dump-dom", address],
+                                  capture_output=True, timeout=60, env={**os.environ, "TZ": "Europe/London"})
+            return done.stdout.decode("utf-8", errors="replace")
+        except (subprocess.TimeoutExpired, OSError):
+            return ""
+
+
 def candidate_files(pages):
     """Addresses of PDFs and pictures that look like timetables, without the smaller copies WordPress makes."""
     found = {}
@@ -188,6 +209,19 @@ def look_at(root, today, mosque):
         except Exception:
             pass
     result["times"], result["different"] = compare_times(tables, today, pages)
+    if result["times"] in ("no times", "other times", "starts only"):
+        # The home page, then the first timetable page, as a visitor sees them.
+        for address, _ in pages[:2]:
+            page_html = drawn(address)
+            if not page_html:
+                continue
+            pages.append((address, page_html))
+            times, different = compare_times(tables, today, [(address, page_html)])
+            if times in ("same", "different") or (times == "starts only" and result["times"] != "starts only") \
+                    or (times == "other times" and result["times"] == "no times"):
+                result["times"], result["different"], result["drawn"] = times, different, True
+            if times in ("same", "different"):
+                break
     for key, address in candidate_files(pages):
         try:
             body = download(address)
@@ -234,7 +268,8 @@ def main():
     for m, r in sorted(zip(mosques, results), key=lambda z: name(z[0])):
         place = m["DataLocation"]
         old = state.setdefault(place, {})
-        coverage.setdefault(r["times"] if r["opened"] else "not opened", []).append(name(m) + (f" ({r['error']})" if r["error"] else ""))
+        kind = "no timetable" if r["last"] is None else (r["times"] if r["opened"] else "not opened")
+        coverage.setdefault(kind, []).append(name(m) + (f" ({r['error']})" if r["error"] else "") + (" [Chrome]" if r.get("drawn") else ""))
 
         # 1. Times today: reported on the second check in a row with the same prayers different, then not again until that changes.
         prayers = [d.split(" ")[0] for d in r["different"][:-1]]
@@ -277,7 +312,8 @@ def main():
             ends = r["last"].isoformat()
         else:
             ends = ""
-        if ends and old.get("ends") != ends:
+        # A mosque without any timetable for today is in the report below, not in the alert: it is not news.
+        if ends and r["last"] and old.get("ends") != ends:
             ending.append(f"| {name(m)} | {ends} |")
         old["ends"] = ends
 
