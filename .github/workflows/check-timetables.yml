@@ -71,7 +71,6 @@ jobs:
           printf '\nFull report: %s\n' "$RUN_URL" >> alert.md
           # Only an issue this workflow opened itself counts: anyone can open one with the same title.
           N=$(gh issue list --state open --author "app/github-actions" --limit 100 --json number,title --jq '[.[] | select(.title == "New timetables found")][0].number // empty')
-          cat alert.md; exit 0 # TRIAL: no issue on the test branch
           if [ -n "$N" ]; then
             gh issue comment "$N" --body-file alert.md
           else
