@@ -1,0 +1,33 @@
+# [TIMETABLE WATCH - 2026-12-26] NEW FILE. Checks every mosque's website for the new year's timetable and shows the list on
+# the run's own page: Actions tab > open the latest run (tools/check_timetables.py does the work; it changes nothing in the repository).
+#   By hand:       Actions tab > "Check for new timetables" > Run workflow (leave the year empty for the coming / current year).
+#   By itself:     every Monday morning in December, January and February.
+# To stop it: delete this file, or Actions > "Check for new timetables" > ... > Disable workflow.
+name: Check for new timetables
+on:
+  workflow_dispatch:
+    inputs:
+      year:
+        description: 'Timetable year, e.g. 2027 (empty = the coming or current year)'
+        required: false
+        default: ''
+  schedule:
+    - cron: '23 6 * 12,1,2 1'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the mosque websites
+        env:
+          YEAR: ${{ inputs.year }}
+        run: |
+          # October to December: next year. January to September: this year.
+          if [ -z "$YEAR" ]; then
+            YEAR=$(date +%Y)
+            if [ "$(date +%-m)" -ge 10 ]; then YEAR=$((YEAR + 1)); fi
+          fi
+          python3 tools/check_timetables.py --year "$YEAR" --out report.md
