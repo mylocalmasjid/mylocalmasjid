@@ -9,6 +9,7 @@ Three checks, for every mosque that is switched on in mosques/mosques.json:
      page clearly shows today's times (at least 4 of the app's 6 start times are on it) and shows iqama times (at least one matches),
      but one or more of the app's iqama times for Fajr, Dhuhr, Asr or Isha is not there. To avoid false alarms:
        - the app's time for yesterday or tomorrow also counts as a match (a page that is updated late or early);
+       - start times may differ by up to two minutes; they are only used to recognise that the page shows today;
        - Dhuhr is not compared on Fridays (Jumu'ah), and Maghrib never is (many pages write "+5" or "sunset");
        - it is reported only when the same difference is there on two checks in a row, and then only once.
      Many websites draw their times with JavaScript, so when the page itself has none, it is opened in Chrome (already installed on
@@ -47,7 +48,7 @@ DOCUMENT = re.compile(r"\.(pdf|png|jpe?g|webp)$", re.I)
 TIMETABLE_WORDS = re.compile(r"time[\s_-]*table|prayer|salah|salat|namaz|jama|ramadan|ramadhan|ramzan", re.I)
 MONTH_NAME = re.compile(r"(?<![a-z])(january|february|march|april|may|june|july|august|september|october|november|december"
                         r"|jan|feb|mar|apr|jun|jul|aug|sept?|oct|nov|dec)(?![a-z])", re.I)
-NOT_A_TIMETABLE = re.compile(r"logo|icon|favicon|banner|avatar|placeholder|sprite|qr[_-]?code|donat|appeal", re.I)
+NOT_A_TIMETABLE = re.compile(r"logo|icon|favicon|banner|avatar|placeholder|sprite|qr[_-]?code|donat|appeal|hall|area|internal|interior|sponsor|cropped", re.I)
 CLOCK = re.compile(r"(?<![\d:.])(\d{1,2})\s?[:.]\s?(\d{2})(?![\d])")
 MAX_FILES = 12               # per mosque and day
 MAX_BYTES = 12_000_000
@@ -111,7 +112,8 @@ def compare_times(tables, today, pages):
             shown = clock_values(text)
             if len(shown) < 5:
                 continue
-            found = sum(1 for s in starts if s and s[0] in shown)
+            # A start time may differ by a minute or two between two tables for the same city.
+            found = sum(1 for s in starts if s and any((s[0] + d) % 720 in shown for d in (0, 1, -1, 2, -2)))
             if found < 4:
                 result = ("other times", [])
             else:
@@ -172,6 +174,12 @@ def candidate_files(pages):
             key = re.sub(r"-\d{2,4}x\d{2,4}(?=\.\w+$)", "", parsed.scheme + "://" + parsed.netloc + parsed.path)
             found.setdefault(key, address)
     return list(found.items())[:MAX_FILES]
+
+
+def is_old(key, today):
+    """True when the address says the file was uploaded more than two months ago (WordPress keeps files in /<year>/<month>/)."""
+    m = re.search(r"/(20\d\d)/(\d\d)/", key)
+    return bool(m) and (today.year - int(m[1])) * 12 + today.month - int(m[2]) > 2
 
 
 def download(address):
@@ -293,7 +301,7 @@ def main():
             known = old.get("files")
             remembered = dict(known or {})
             for key, (digest, body) in r["files"].items():
-                if known is not None and remembered.get(key) != digest:
+                if known is not None and remembered.get(key) != digest and (key in remembered or not is_old(key, today)):
                     what = "changed" if key in remembered else "new"
                     saved = ""
                     if args.save:
