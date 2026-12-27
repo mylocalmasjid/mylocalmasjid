@@ -99,10 +99,10 @@ class Page(html.parser.HTMLParser):
 def fetch(url):
     """
     Returns (final_url, html_text). Raises on failure.
-    [CHECK FIXES - 2026-12-27] A website that does not answer is tried twice more, after 5 and 15 seconds: many failures are only
+    [CHECK FIXES - 2026-12-27] A website that does not answer is tried once more, after 10 seconds, as some failures are only
     momentary. An answer such as "not found" or "not allowed" (HTTPError) is the website's own reply and is not tried again.
     """
-    for wait in (5, 15, None):
+    for wait in (10, None):
         try:
             return fetch_once(url)
         except urllib.error.HTTPError:
