@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-27T20:22:42.000Z",
+  "timestamp": "2026-12-27T20:30:17.000Z",
   "mosques": [
     {
       "ID": 0,
@@ -1611,7 +1611,7 @@
       "FullName": "Mile End Bengali Muslim Community Association",
       "Address": "97-103 Hamlets Way,\nLondon,\nE3 4TL",
       "Details": "",
-      "Website": "",
+      "Website": "https://hamletswaymosque.com/",
       "Donate": "",
       "Latitude": 51.523373,
       "Longitude": -0.033752,
