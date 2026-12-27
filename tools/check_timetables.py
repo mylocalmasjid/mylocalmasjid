@@ -223,6 +223,7 @@ def main():
     ap.add_argument("--year", type=int, default=today.year + 1 if today.month >= 10 else today.year)
     ap.add_argument("--root", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
     ap.add_argument("--out", default="")
+    ap.add_argument("--alert", default="", help="[ALERT - 2026-12-27] file to write the new finds to; not written when nothing is new")
     ap.add_argument("--seen", default="", help="file that remembers the links found by earlier runs")
     args = ap.parse_args()
 
@@ -284,9 +285,16 @@ def main():
         out += ["Nothing new.", ""]
     else:
         out += ["| Mosque | In the app | New |", "|---|---|---|"]
+        start = len(out)
         for r, new in sorted(fresh, key=lambda z: name(z[0])):
             bits = [f"<{urllib.parse.quote(u, safe=':/?&=%#+,;~')}>" if u.startswith("http") else plain(r["web"]["text"][0])[:140] for u in new[:4]]
             out.append(f"| {name(r)} | {r['status']} | {' '.join(bits)} |")
+        # [ALERT - 2026-12-27] The workflow opens an issue with this text, and GitHub emails it.
+        if args.alert:
+            with open(args.alert, "w", encoding="utf-8") as f:
+                f.write("\n".join([f"These websites have something new that mentions {args.year}. Please open the links and check: "
+                                   "some will be school calendars or posters rather than timetables.", "",
+                                   "| Mosque | In the app | New |", "|---|---|---|"] + out[start:]) + "\n")
         out.append("")
 
     out += [f"## May have published {args.year} - check these first", "", "| Mosque | In the app | What was found |", "|---|---|---|"]
