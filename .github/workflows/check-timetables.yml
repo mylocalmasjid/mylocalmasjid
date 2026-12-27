@@ -1,7 +1,12 @@
 # [TIMETABLE WATCH - 2026-12-26] NEW FILE. Checks every mosque's website for the new year's timetable and shows the list on
 # the run's own page: Actions tab > open the latest run (tools/check_timetables.py does the work; it changes nothing in the repository).
 #   By hand:       Actions tab > "Check for new timetables" > Run workflow (leave the year empty for the coming / current year).
-#   By itself:     every morning in December, January and February. [DAILY CHECK - 2026-12-27] Was every Monday.
+#   By itself:     every morning, all year. [CHANGE WATCH - 2026-12-27] Was December to February only; some mosques publish the new
+#                  year's timetable well into the year, or one month at a time. (GitHub stops a scheduled check after 60 days without
+#                  any change to the repository, and emails first; press Enable on the Actions tab to start it again.)
+#   Changes:       [CHANGE WATCH - 2026-12-27] tools/watch_changes.py also looks for changes to timetables the app already has: today's
+#                  times on the website, new or replaced timetable files, and timetables about to run out. New files are attached to
+#                  the run ("new-timetable-files", kept 30 days).
 #   Email:         [ALERT - 2026-12-27] when something is new, it opens an issue assigned to the owner, so GitHub can email it.
 #                  Close the issue when it has been dealt with; while one is open, later finds are added to it as comments.
 #   New finds:     the report starts with "New since the last check". What was found before is kept in GitHub's own cache.
@@ -15,7 +20,7 @@ on:
         required: false
         default: ''
   schedule:
-    - cron: '23 6 * 12,1,2 *'
+    - cron: '23 6 * * *'   # [CHANGE WATCH - 2026-12-27] was 12,1,2 (December to February)
 permissions:
   contents: read
   issues: write   # [ALERT - 2026-12-27] only to open or add to the "New timetables found" issue
@@ -28,9 +33,11 @@ jobs:
       # [DAILY CHECK - 2026-12-27] Brings back the links found by the last run, and saves the new list when the job ends.
       - uses: actions/cache@v4
         with:
-          path: seen-links.json
-          key: timetable-links-${{ github.run_id }}
-          restore-keys: timetable-links-
+          path: |
+            seen-links.json
+            watch-state.json
+          key: timetable-watch-${{ github.run_id }}
+          restore-keys: timetable-watch-
       - name: Check the mosque websites
         env:
           YEAR: ${{ inputs.year }}
@@ -41,6 +48,17 @@ jobs:
             if [ "$(date +%-m)" -ge 10 ]; then YEAR=$((YEAR + 1)); fi
           fi
           python3 tools/check_timetables.py --year "$YEAR" --out report.md --seen seen-links.json --alert alert.md
+      # [CHANGE WATCH - 2026-12-27] Adds its news to the same alert, so there is one issue and one email.
+      - name: Look for changes to the timetables in the app
+        if: always()
+        run: python3 tools/watch_changes.py --state watch-state.json --out changes.md --alert alert.md --save new-files
+      - name: Keep the new timetable files
+        if: always() && hashFiles('new-files/**') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: new-timetable-files
+          path: new-files
+          retention-days: 30
       # [ALERT - 2026-12-27] Runs only when the check wrote alert.md, that is, when something is new.
       - name: Tell the owner about new finds
         if: hashFiles('alert.md') != ''
@@ -53,6 +71,7 @@ jobs:
           printf '\nFull report: %s\n' "$RUN_URL" >> alert.md
           # Only an issue this workflow opened itself counts: anyone can open one with the same title.
           N=$(gh issue list --state open --author "app/github-actions" --limit 100 --json number,title --jq '[.[] | select(.title == "New timetables found")][0].number // empty')
+          cat alert.md; exit 0 # TRIAL: no issue on the test branch
           if [ -n "$N" ]; then
             gh issue comment "$N" --body-file alert.md
           else
