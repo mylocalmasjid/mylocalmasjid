@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-27T18:18:57.000Z",
+  "timestamp": "2026-12-27T19:24:35.000Z",
   "mosques": [
     {
       "ID": 0,
@@ -190,7 +190,7 @@
       "IsMaghribAllowed": true,
       "IsIshaAllowed": true,
       "IsRemoteTimetableUpdateAllowed": true,
-      "Active": false
+      "Active": true
     },
     {
       "ID": 5,
