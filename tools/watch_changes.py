@@ -50,6 +50,9 @@ MONTH_NAME = re.compile(r"(?<![a-z])(january|february|march|april|may|june|july|
                         r"|jan|feb|mar|apr|jun|jul|aug|sept?|oct|nov|dec)(?![a-z])", re.I)
 NOT_A_TIMETABLE = re.compile(r"logo|icon|favicon|banner|avatar|placeholder|sprite|qr[_-]?code|donat|appeal|hall|area|internal|interior|sponsor|cropped", re.I)
 CLOCK = re.compile(r"(?<![\d:.])(\d{1,2})\s?[:.]\s?(\d{2})(?![\d])")
+# [CHECK FIXES - 2026-12-27] These services give every upload its own address and re-save pictures on their own, so the same address with
+# different content is never a new timetable there. A new address on them is still reported.
+RESAVES_PICTURES = re.compile(r"squarespace-cdn\.com|squarespace\.com|wixstatic\.com|cloudinary\.com|googleusercontent\.com", re.I)
 MAX_FILES = 12               # per mosque and day
 MAX_BYTES = 12_000_000
 SMALL_PICTURE = 40_000       # pictures smaller than this are buttons and logos, not timetables
@@ -139,7 +142,13 @@ def compare_times(tables, today, pages):
 
 
 def drawn(address):
-    """The page's HTML after its JavaScript has run, or '' when Chrome is not there or the page does not finish."""
+    """The page's HTML after its JavaScript has run, or '' when Chrome is not there or the page does not finish. Tried twice."""
+    page_html = drawn_once(address)
+    # [CHECK FIXES - 2026-12-27] Chrome gives a very short page when the website did not answer in time.
+    return page_html if len(page_html) > 2000 or not CHROME else drawn_once(address)
+
+
+def drawn_once(address):
     if not CHROME:
         return ""
     with CHROME_SLOTS, tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
@@ -301,7 +310,8 @@ def main():
             known = old.get("files")
             remembered = dict(known or {})
             for key, (digest, body) in r["files"].items():
-                if known is not None and remembered.get(key) != digest and (key in remembered or not is_old(key, today)):
+                resaved = key in remembered and RESAVES_PICTURES.search(urllib.parse.urlparse(key).netloc)
+                if known is not None and not resaved and remembered.get(key) != digest and (key in remembered or not is_old(key, today)):
                     what = "changed" if key in remembered else "new"
                     saved = ""
                     if args.save:

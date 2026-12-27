@@ -34,6 +34,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -96,7 +97,23 @@ class Page(html.parser.HTMLParser):
 
 
 def fetch(url):
-    """Returns (final_url, html_text). Raises on failure."""
+    """
+    Returns (final_url, html_text). Raises on failure.
+    [CHECK FIXES - 2026-12-27] A website that does not answer is tried twice more, after 5 and 15 seconds: many failures are only
+    momentary. An answer such as "not found" or "not allowed" (HTTPError) is the website's own reply and is not tried again.
+    """
+    for wait in (5, 15, None):
+        try:
+            return fetch_once(url)
+        except urllib.error.HTTPError:
+            raise
+        except Exception:
+            if wait is None:
+                raise
+            time.sleep(wait)
+
+
+def fetch_once(url):
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "text/html,*/*"})
     with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
         kind = r.headers.get("Content-Type", "")

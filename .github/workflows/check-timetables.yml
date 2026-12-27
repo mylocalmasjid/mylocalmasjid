@@ -70,7 +70,8 @@ jobs:
         run: |
           printf '\nFull report: %s\n' "$RUN_URL" >> alert.md
           # Only an issue this workflow opened itself counts: anyone can open one with the same title.
-          N=$(gh issue list --state open --author "app/github-actions" --limit 100 --json number,title --jq '[.[] | select(.title == "New timetables found")][0].number // empty')
+          # [CHECK FIXES - 2026-12-27] Asks GitHub directly; "gh issue list --author" did not find it and a second issue was opened.
+          N=$(gh api "repos/$GH_REPO/issues?state=open&creator=github-actions%5Bbot%5D&per_page=100" --jq '[.[] | select(.title == "New timetables found")][0].number // empty')
           if [ -n "$N" ]; then
             gh issue comment "$N" --body-file alert.md
           else
