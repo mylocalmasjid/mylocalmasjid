@@ -99,28 +99,61 @@ class Timetables:
         return d - datetime.timedelta(1) if d > today else None
 
 
+def clock_list(text):
+    """Every clock time in a text in the order written, as minutes in a 12-hour day."""
+    return [(int(h) % 12) * 60 + int(m) for h, m in CLOCK.findall(text) if int(h) < 24 and int(m) < 60]
+
+
+# [TODAY'S ROW - 2026-12-28] ADDED. A page with more times than this shows a table of many days, not only today.
+TODAY_ONLY = 30
+ROW_LENGTH = 13              # six start times, five iqama times, and two more (second Asr, Zawal, a second Jumu'ah...)
+
+
+def todays_part(times, starts, near):
+    """
+    [TODAY'S ROW - 2026-12-28] The times that belong to today: everything on a page that only shows today, or today's row of a table.
+    Before, a table of the whole year counted as a match when an old iqama time was anywhere in it, on any day: Mayfair's website had
+    Fajr iqama 06:35, the app 06:50, and 06:50 was also in the table, in another month.
+    The row is the run of ROW_LENGTH times with the most of today's start times in it. The rows for yesterday and tomorrow can have the
+    same start times, so of equal runs the one with most of the app's iqama times is taken: a doubt is never reported.
+    """
+    if len(times) <= TODAY_ONLY:
+        return times
+    first = [s[0] for s in starts if s]
+    iqamas = {t for r in near for _, key in IQAMAS for t in parts(r.get(key))}
+    best, row = (0, 0), []
+    for at in range(len(times) - 5):
+        run = times[at:at + ROW_LENGTH]
+        score = (sum(1 for t in first if t in run), sum(1 for t in iqamas if t in run))
+        if score > best:
+            best, row = score, run
+    return row
+
+
 def compare_times(tables, today, pages):
-    """Returns (result, differences). result: 'same', 'different', 'starts only', 'other times' or 'no times'."""
+    """
+    Returns (result, differences, page, times_there). result: 'same', 'different', 'starts only', 'other times' or 'no times'.
+    [TODAY'S ROW - 2026-12-28] Every page is read, and the one with the fewest times decides: a "today" box is safer than a long table.
+    """
     row = tables.day(today)
     if not row:
-        return "no timetable", []
+        return "no timetable", [], "", ""
     near = [r for r in (tables.day(today - datetime.timedelta(1)), row, tables.day(today + datetime.timedelta(1))) if r]
     starts = [parts(row.get(k)) for k in STARTS]
-    best = ("no times", [])
-    order = ["no times", "other times", "starts only", "different", "same"]
+    order = ["no times", "other times", "starts only"]
+    fallback, answers = ("no times", [], "", ""), []
     for url, page_html in pages:
         visible, _ = base.parse(page_html)
         # Some websites keep the times in a script on the page, so the whole source is tried when the visible text has none.
         for text in (visible, page_html):
-            shown = clock_values(text)
-            if len(shown) < 5:
+            times = clock_list(text)
+            if len(set(times)) < 5:
                 continue
+            shown = todays_part(times, starts, near)
             # A start time may differ by a minute or two between two tables for the same city.
             found = sum(1 for s in starts if s and any((s[0] + d) % 720 in shown for d in (0, 1, -1, 2, -2)))
-            if found < 4:
-                result = ("other times", [])
-            else:
-                missing, matched = [], 0
+            missing, matched = [], 0
+            if found >= 4:
                 for label, key in IQAMAS:
                     if key == "dhuhr_jamat" and today.weekday() == 4:
                         continue
@@ -132,13 +165,14 @@ def compare_times(tables, today, pages):
                         matched += 1
                     else:
                         missing.append(f"{label} iqama {row.get(key)}")
-                result = ("same", []) if not missing else (("different", missing) if matched else ("starts only", []))
-                result = (result[0], [f"{m}" for m in result[1]] + ([url] if result[1] else []))
-            if order.index(result[0]) > order.index(best[0]):
-                best = result
-            if result[0] in ("same", "different"):
+            there = " ".join(f"{(t // 60) or 12}:{t % 60:02d}" for t in list(dict.fromkeys(shown))[:16])
+            if found >= 4 and matched:
+                answers.append((len(times), "different" if missing else "same", missing, url, there))
                 break
-    return best
+            result = "starts only" if found >= 4 else "other times"
+            if order.index(result) > order.index(fallback[0]):
+                fallback = (result, [], url, there)
+    return min(answers, key=lambda a: a[0])[1:] if answers else fallback
 
 
 def drawn(address):
@@ -199,7 +233,7 @@ def download(address):
 
 def look_at(root, today, mosque):
     """Everything the website shows about one mosque today."""
-    result = {"opened": False, "error": "", "times": "not opened", "different": [], "files": {}, "last": None}
+    result = {"opened": False, "error": "", "times": "not opened", "different": [], "page": "", "there": "", "files": {}, "last": None}
     tables = Timetables(root, mosque.get("DataLocation"))
     result["last"] = tables.last_day(today)
     website = (mosque.get("Website") or "").strip()
@@ -225,7 +259,7 @@ def look_at(root, today, mosque):
             pages.append(base.fetch(address))
         except Exception:
             pass
-    result["times"], result["different"] = compare_times(tables, today, pages)
+    result["times"], result["different"], result["page"], result["there"] = compare_times(tables, today, pages)
     if result["times"] in ("no times", "other times", "starts only"):
         # The home page, then the first timetable page, as a visitor sees them.
         for address, _ in pages[:2]:
@@ -233,10 +267,11 @@ def look_at(root, today, mosque):
             if not page_html:
                 continue
             pages.append((address, page_html))
-            times, different = compare_times(tables, today, [(address, page_html)])
+            times, different, page, there = compare_times(tables, today, [(address, page_html)])
             if times in ("same", "different") or (times == "starts only" and result["times"] != "starts only") \
                     or (times == "other times" and result["times"] == "no times"):
-                result["times"], result["different"], result["drawn"] = times, different, True
+                result["times"], result["different"], result["page"], result["there"] = times, different, page, there
+                result["drawn"] = True
             if times in ("same", "different"):
                 break
     for key, address in candidate_files(pages):
@@ -289,9 +324,9 @@ def main():
         coverage.setdefault(kind, []).append(name(m) + (f" ({r['error']})" if r["error"] else "") + (" [Chrome]" if r.get("drawn") else ""))
 
         # 1. Times today: reported on the second check in a row with the same prayers different, then not again until that changes.
-        prayers = [d.split(" ")[0] for d in r["different"][:-1]]
+        prayers = [d.split(" ")[0] for d in r["different"]]
         if r["times"] == "different":
-            text = f"| {name(m)} | {', '.join(r['different'][:-1])} | {link(r['different'][-1])} |"
+            text = f"| {name(m)} | {', '.join(r['different'])} | {r['there']} | {link(r['page'])} |"
             if old.get("different") == prayers and old.get("day") != today.isoformat():
                 if old.get("told") != prayers:
                     different.append(text)
@@ -338,7 +373,7 @@ def main():
     news = []
     if different:
         news += ["", "### The website shows different times today", "", "The app's iqama time is not on the mosque's page. Seen on two checks in a row.", "",
-                 "| Mosque | The app has | Page |", "|---|---|---|"] + different
+                 "| Mosque | The app has | Times on the page | Page |", "|---|---|---|---|"] + different
     if files:
         news += ["", "### New or changed timetable files", "", "Some will be posters rather than timetables.", "", "| Mosque | | File |", "|---|---|---|"] + files
     if ending:
@@ -346,7 +381,7 @@ def main():
 
     out = [f"# Changes to timetables in the app - check of {today.isoformat()}", ""] + (news or ["Nothing new."])
     if waiting:
-        out += ["", "### Different today, reported if it is still so at the next check", "", "| Mosque | The app has | Page |", "|---|---|---|"] + waiting
+        out += ["", "### Different today, reported if it is still so at the next check", "", "| Mosque | The app has | Times on the page | Page |", "|---|---|---|---|"] + waiting
     out += ["", "### What could be compared today", ""]
     for k, label in (("same", "Times on the website match the app"), ("different", "Times differ"), ("starts only", "Only start times on the website"),
                      ("other times", "Times found, but not today's"), ("no times", "No times in the page itself (drawn with JavaScript, or a picture)"),

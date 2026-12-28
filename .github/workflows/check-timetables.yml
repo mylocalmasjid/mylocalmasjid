@@ -20,18 +20,33 @@ on:
         required: false
         default: ''
   schedule:
-    - cron: '23 6 * * *'   # [CHANGE WATCH - 2026-12-27] was 12,1,2 (December to February)
+    # [TWO TIMES - 2026-12-28] Was 06:23 once a day, and on 28 December GitHub did not start it. GitHub can start scheduled runs late or
+    # leave one out when it is busy, so there are two; the second stops at once when the first has already done the day's check.
+    - cron: '47 4 * * *'
+    - cron: '38 10 * * *'
 permissions:
   contents: read
+  actions: read   # [TWO TIMES - 2026-12-28] to see whether today's check has been done
   issues: write   # [ALERT - 2026-12-27] only to open or add to the "New timetables found" issue
 jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
+      # [TWO TIMES - 2026-12-28] Only a scheduled run can be skipped; "Run workflow" always checks.
+      - name: Has today's check been done?
+        id: today
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          N=$(gh api "repos/${{ github.repository }}/actions/workflows/check-timetables.yml/runs?event=schedule&status=success&created=$(date -u +%F)&per_page=1" --jq .total_count || echo 0)
+          if [ "${N:-0}" -gt 0 ]; then echo "done=yes" >> "$GITHUB_OUTPUT"; echo "Already done today."; fi
       - uses: actions/checkout@v4
+        if: steps.today.outputs.done != 'yes'
       # [DAILY CHECK - 2026-12-27] Brings back the links found by the last run, and saves the new list when the job ends.
       - uses: actions/cache@v4
+        if: steps.today.outputs.done != 'yes'
         with:
           path: |
             seen-links.json
@@ -39,6 +54,7 @@ jobs:
           key: timetable-watch-${{ github.run_id }}
           restore-keys: timetable-watch-
       - name: Check the mosque websites
+        if: steps.today.outputs.done != 'yes'
         env:
           YEAR: ${{ inputs.year }}
         run: |
@@ -50,7 +66,7 @@ jobs:
           python3 tools/check_timetables.py --year "$YEAR" --out report.md --seen seen-links.json --alert alert.md
       # [CHANGE WATCH - 2026-12-27] Adds its news to the same alert, so there is one issue and one email.
       - name: Look for changes to the timetables in the app
-        if: always()
+        if: always() && steps.today.outputs.done != 'yes'
         run: python3 tools/watch_changes.py --state watch-state.json --out changes.md --alert alert.md --save new-files
       - name: Keep the new timetable files
         if: always() && hashFiles('new-files/**') != ''
