@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-28T13:07:15.000Z",
+  "timestamp": "2026-12-28T13:25:14.000Z",
   "mosques": [
     {
       "ID": 0,
@@ -3547,7 +3547,7 @@
       "FullName": "Kilburn Islamic Centre",
       "Address": "292-294 Kilburn High Road,\nLondon,\nNW6 2DB",
       "Details": "",
-      "Website": "",
+      "Website": "https://thekic.org/",
       "Donate": "",
       "Latitude": 51.54413884301195,
       "Longitude": -0.20043175668948457,
@@ -3584,7 +3584,7 @@
       "FullName": "Masjid Tawhid Leyton",
       "Address": "80 High Road,\nLondon,\nE15 2BP",
       "Details": "",
-      "Website": "",
+      "Website": "https://www.masjidtawhid.org/",
       "Donate": "",
       "Latitude": 51.55334585746678,
       "Longitude": -0.00428803189066362,
