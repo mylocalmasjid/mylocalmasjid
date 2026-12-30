@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-30T14:28:52.000Z",
+  "timestamp": "2026-12-30T14:33:54.000Z",
   "mosques": [
     {
       "ID": 0,
@@ -2105,7 +2105,7 @@
       "ImageUrl": "prayertimesfilled.png",
       "AlternateImageUrl": "prayertimesfilled.png",
       "DataLocation": "worcester_park_masjid",
-      "SecondJumua": false,
+      "SecondJumua": true,
       "UseDefinedJumua": true,
       "AllowJumuaStartBeforeAthan": true,
       "AutoAdjustSecondJumaaTimeToHour": false,
