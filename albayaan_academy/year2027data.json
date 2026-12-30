@@ -1,6 +1,6 @@
 {
   "city": "london",
-  "timestamp": "2026-12-30T15:52:30.000Z",
+  "timestamp": "2026-12-30T18:20:00.000Z",
   "times": {
     "2027-01-01": {
       "date": "2027-01-01",
@@ -11,7 +11,7 @@
       "dhuhr_jamat": "12:00/12:45",
       "asr": "13:47",
       "asr_2": "14:17",
-      "asr_jamat": "14:00",
+      "asr_jamat": "14:15",
       "magrib": "16:05",
       "magrib_jamat": "16:12",
       "isha": "17:42",
@@ -26,7 +26,7 @@
       "dhuhr_jamat": "12:45",
       "asr": "13:48",
       "asr_2": "14:18",
-      "asr_jamat": "14:00",
+      "asr_jamat": "14:15",
       "magrib": "16:06",
       "magrib_jamat": "16:13",
       "isha": "17:43",
@@ -41,7 +41,7 @@
       "dhuhr_jamat": "12:45",
       "asr": "13:49",
       "asr_2": "14:19",
-      "asr_jamat": "14:00",
+      "asr_jamat": "14:15",
       "magrib": "16:07",
       "magrib_jamat": "16:14",
       "isha": "17:44",
@@ -56,7 +56,7 @@
       "dhuhr_jamat": "12:45",
       "asr": "13:50",
       "asr_2": "14:21",
-      "asr_jamat": "14:00",
+      "asr_jamat": "14:15",
       "magrib": "16:08",
       "magrib_jamat": "16:15",
       "isha": "17:45",
@@ -71,7 +71,7 @@
       "dhuhr_jamat": "12:45",
       "asr": "13:51",
       "asr_2": "14:22",
-      "asr_jamat": "14:00",
+      "asr_jamat": "14:15",
       "magrib": "16:09",
       "magrib_jamat": "16:16",
       "isha": "17:46",
@@ -86,7 +86,7 @@
       "dhuhr_jamat": "12:45",
       "asr": "13:52",
       "asr_2": "14:23",
-      "asr_jamat": "14:00",
+      "asr_jamat": "14:15",
       "magrib": "16:10",
       "magrib_jamat": "16:17",
       "isha": "17:47",
@@ -101,7 +101,7 @@
       "dhuhr_jamat": "12:45",
       "asr": "13:53",
       "asr_2": "14:24",
-      "asr_jamat": "14:00",
+      "asr_jamat": "14:15",
       "magrib": "16:12",
       "magrib_jamat": "16:19",
       "isha": "17:49",
@@ -116,7 +116,7 @@
       "dhuhr_jamat": "12:00/12:45",
       "asr": "13:54",
       "asr_2": "14:25",
-      "asr_jamat": "14:00",
+      "asr_jamat": "14:15",
       "magrib": "16:13",
       "magrib_jamat": "16:20",
       "isha": "17:50",
@@ -133,7 +133,7 @@
       "asr_2": "14:27",
       "asr_jamat": "14:15",
       "magrib": "16:14",
-      "magrib_jamat": "16:19",
+      "magrib_jamat": "16:21",
       "isha": "17:51",
       "isha_jamat": "18:30"
     },
@@ -148,7 +148,7 @@
       "asr_2": "14:28",
       "asr_jamat": "14:15",
       "magrib": "16:16",
-      "magrib_jamat": "16:22",
+      "magrib_jamat": "16:23",
       "isha": "17:53",
       "isha_jamat": "18:30"
     },
@@ -163,7 +163,7 @@
       "asr_2": "14:29",
       "asr_jamat": "14:15",
       "magrib": "16:17",
-      "magrib_jamat": "16:23",
+      "magrib_jamat": "16:24",
       "isha": "17:54",
       "isha_jamat": "18:30"
     },
@@ -178,7 +178,7 @@
       "asr_2": "14:31",
       "asr_jamat": "14:15",
       "magrib": "16:19",
-      "magrib_jamat": "16:25",
+      "magrib_jamat": "16:26",
       "isha": "17:56",
       "isha_jamat": "18:30"
     },
@@ -193,7 +193,7 @@
       "asr_2": "14:32",
       "asr_jamat": "14:15",
       "magrib": "16:20",
-      "magrib_jamat": "16:26",
+      "magrib_jamat": "16:27",
       "isha": "17:57",
       "isha_jamat": "18:30"
     },
@@ -208,7 +208,7 @@
       "asr_2": "14:34",
       "asr_jamat": "14:30",
       "magrib": "16:22",
-      "magrib_jamat": "16:28",
+      "magrib_jamat": "16:29",
       "isha": "17:59",
       "isha_jamat": "18:30"
     },
@@ -223,7 +223,7 @@
       "asr_2": "14:35",
       "asr_jamat": "14:30",
       "magrib": "16:23",
-      "magrib_jamat": "16:29",
+      "magrib_jamat": "16:30",
       "isha": "18:00",
       "isha_jamat": "18:30"
     },
@@ -238,7 +238,7 @@
       "asr_2": "14:37",
       "asr_jamat": "14:30",
       "magrib": "16:25",
-      "magrib_jamat": "16:31",
+      "magrib_jamat": "16:32",
       "isha": "18:02",
       "isha_jamat": "18:30"
     },
@@ -253,7 +253,7 @@
       "asr_2": "14:38",
       "asr_jamat": "14:30",
       "magrib": "16:26",
-      "magrib_jamat": "16:31",
+      "magrib_jamat": "16:33",
       "isha": "18:03",
       "isha_jamat": "18:30"
     },
@@ -268,7 +268,7 @@
       "asr_2": "14:40",
       "asr_jamat": "14:30",
       "magrib": "16:28",
-      "magrib_jamat": "16:34",
+      "magrib_jamat": "16:35",
       "isha": "18:05",
       "isha_jamat": "18:30"
     },
@@ -283,7 +283,7 @@
       "asr_2": "14:41",
       "asr_jamat": "14:30",
       "magrib": "16:30",
-      "magrib_jamat": "16:36",
+      "magrib_jamat": "16:37",
       "isha": "18:07",
       "isha_jamat": "18:30"
     },
@@ -298,7 +298,7 @@
       "asr_2": "14:43",
       "asr_jamat": "14:30",
       "magrib": "16:31",
-      "magrib_jamat": "16:37",
+      "magrib_jamat": "16:38",
       "isha": "18:08",
       "isha_jamat": "18:30"
     },
@@ -313,7 +313,7 @@
       "asr_2": "14:44",
       "asr_jamat": "14:30",
       "magrib": "16:33",
-      "magrib_jamat": "16:39",
+      "magrib_jamat": "16:40",
       "isha": "18:10",
       "isha_jamat": "18:30"
     },
@@ -328,7 +328,7 @@
       "asr_2": "14:46",
       "asr_jamat": "14:30",
       "magrib": "16:35",
-      "magrib_jamat": "16:41",
+      "magrib_jamat": "16:42",
       "isha": "18:12",
       "isha_jamat": "18:30"
     },
@@ -343,7 +343,7 @@
       "asr_2": "14:48",
       "asr_jamat": "14:30",
       "magrib": "16:36",
-      "magrib_jamat": "16:41",
+      "magrib_jamat": "16:43",
       "isha": "18:13",
       "isha_jamat": "18:30"
     },
@@ -358,7 +358,7 @@
       "asr_2": "14:49",
       "asr_jamat": "14:30",
       "magrib": "16:38",
-      "magrib_jamat": "16:44",
+      "magrib_jamat": "16:45",
       "isha": "18:15",
       "isha_jamat": "18:30"
     },
@@ -371,9 +371,9 @@
       "dhuhr_jamat": "12:45",
       "asr": "14:16",
       "asr_2": "14:51",
-      "asr_jamat": "14:30",
+      "asr_jamat": "14:45",
       "magrib": "16:40",
-      "magrib_jamat": "16:46",
+      "magrib_jamat": "16:47",
       "isha": "18:17",
       "isha_jamat": "18:45"
     },
@@ -388,7 +388,7 @@
       "asr_2": "14:52",
       "asr_jamat": "14:45",
       "magrib": "16:41",
-      "magrib_jamat": "16:46",
+      "magrib_jamat": "16:48",
       "isha": "18:18",
       "isha_jamat": "18:45"
     },
@@ -403,7 +403,7 @@
       "asr_2": "14:54",
       "asr_jamat": "14:45",
       "magrib": "16:43",
-      "magrib_jamat": "16:48",
+      "magrib_jamat": "16:50",
       "isha": "18:20",
       "isha_jamat": "18:45"
     },
@@ -418,7 +418,7 @@
       "asr_2": "14:56",
       "asr_jamat": "14:45",
       "magrib": "16:45",
-      "magrib_jamat": "16:51",
+      "magrib_jamat": "16:52",
       "isha": "18:22",
       "isha_jamat": "18:45"
     },
@@ -433,7 +433,7 @@
       "asr_2": "14:58",
       "asr_jamat": "14:45",
       "magrib": "16:47",
-      "magrib_jamat": "16:53",
+      "magrib_jamat": "16:54",
       "isha": "18:24",
       "isha_jamat": "18:45"
     },
@@ -448,7 +448,7 @@
       "asr_2": "14:59",
       "asr_jamat": "14:45",
       "magrib": "16:49",
-      "magrib_jamat": "16:55",
+      "magrib_jamat": "16:56",
       "isha": "18:26",
       "isha_jamat": "18:45"
     },
@@ -463,7 +463,7 @@
       "asr_2": "15:01",
       "asr_jamat": "14:45",
       "magrib": "16:50",
-      "magrib_jamat": "16:55",
+      "magrib_jamat": "16:57",
       "isha": "18:27",
       "isha_jamat": "18:45"
     }
