@@ -1,6 +1,6 @@
 {
   "city": "london",
-  "timestamp": "2026-11-01T11:56:25.171Z",
+  "timestamp": "2026-12-30T15:52:30.000Z",
   "times": {
     "2026-01-01": {
       "date": "2026-01-01",
@@ -5450,32 +5450,32 @@
     "2026-12-30": {
       "date": "2026-12-30",
       "fajr": "06:26",
-      "fajr_jamat": "06:26",
+      "fajr_jamat": "06:45",
       "sunrise": "08:03",
       "dhuhr": "12:08",
-      "dhuhr_jamat": "12:08",
+      "dhuhr_jamat": "12:45",
       "asr": "13:44",
       "asr_2": "14:15",
-      "asr_jamat": "13:44",
+      "asr_jamat": "14:00",
       "magrib": "16:03",
       "magrib_jamat": "16:10",
       "isha": "17:40",
-      "isha_jamat": "17:40"
+      "isha_jamat": "18:30"
     },
     "2026-12-31": {
       "date": "2026-12-31",
       "fajr": "06:26",
-      "fajr_jamat": "06:26",
+      "fajr_jamat": "06:45",
       "sunrise": "08:03",
       "dhuhr": "12:09",
-      "dhuhr_jamat": "12:09",
+      "dhuhr_jamat": "12:45",
       "asr": "13:45",
       "asr_2": "14:15",
-      "asr_jamat": "13:45",
+      "asr_jamat": "14:00",
       "magrib": "16:04",
       "magrib_jamat": "16:11",
       "isha": "17:41",
-      "isha_jamat": "17:41"
+      "isha_jamat": "18:30"
     }
   }
 }
