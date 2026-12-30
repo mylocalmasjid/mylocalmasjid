@@ -4,7 +4,7 @@
 looks for next year's timetable; this one looks for mid-month changes, monthly timetables and files that are about to run out.)
 It only reads: it changes no timetable and sends nothing to the mosques.
 
-Three checks, for every mosque that is switched on in mosques/mosques.json:
+Four checks, for every mosque that is switched on in mosques/mosques.json:
   1. TIMES TODAY. The times shown on the mosque's website are compared with the app's times for today. A difference is reported when the
      page clearly shows today's times (at least 4 of the app's 6 start times are on it) and shows iqama times (at least one matches),
      but one or more of the app's iqama times for Fajr, Dhuhr, Asr or Isha is not there. To avoid false alarms:
@@ -18,6 +18,13 @@ Three checks, for every mosque that is switched on in mosques/mosques.json:
      different content (a corrected timetable), is reported. New files are also saved in the folder given by --save, so that they can be
      read without visiting the website.
   3. RUNNING OUT. The last day the app has times for, when that is less than --days-left days away. Reported once per mosque and last day.
+
+  4. JUMU'AH. [JUMUAH WATCH - 2026-12-30] ADDED. The Jumu'ah times written next to the word Jumu'ah (any spelling) or "Friday prayer" on
+     the website are compared with the ones the app shows for the coming Friday. It is reported, after two checks in a row and then once, when
+       - one of the app's Jumu'ah times is not there (Greenwich had moved to 12:00 and 1:00; the app still had 12:15 and 1:15),
+       - the website speaks of a third Jumu'ah (the app shows two at most), or
+       - the times on the website are not the ones that were there before.
+     A page may give the start of the khutbah as well as the prayer, so extra times alone are not a difference.
 
 What was seen before is kept in the --state file (GitHub's cache). The first time a mosque's files are seen they are only remembered.
 
@@ -70,6 +77,79 @@ def clock_values(text):
 def parts(value):
     """'13:15/13:45' -> both times. Anything that is not a time is left out."""
     return [(int(h) % 12) * 60 + int(m) for h, m in re.findall(r"(\d{1,2}):(\d{2})", value or "")]
+
+
+# [JUMUAH WATCH - 2026-12-30] ADDED, down to jumuah_on_page.
+# Jumuah, Jumu'ah, Jummah, Jumma, Jum'a, Jum'ah, Jummuah, Jumah... with any kind of apostrophe. "Friday" only together with "prayer".
+APOSTROPHE = "['`\u2018\u2019\u02bb\u02bc\u02be\u02bf]"
+JUMUAH_WORD = re.compile(r"\bjum+" + APOSTROPHE + r"?u?" + APOSTROPHE + r"?a+h?\b|\bfriday\s+(?:prayer|salah|salat|khutba)", re.I)
+OTHER_PRAYER = re.compile(r"\b(?:fajr|sunrise|shuruq|zuhr|dhuhr|zohr|dhuhur|asr|maghrib|magrib|isha|ishaa)\b", re.I)
+THIRD = re.compile(r"\b(?:3rd|third)\b", re.I)
+JUMUAH_CLOCK = re.compile(r"(?<![\d:.\-/])(\d{1,2})(?:\s?[:.]\s?(\d{2})(?!\d)(?![./-]\d)|(?=\s?pm\b))", re.I)
+JUMUAH_REACH = 260           # letters after the word in which its times are looked for
+JUMUAH_MOST = 9              # more different times than this is a table of many Fridays, which says nothing about this one
+
+
+def show(minutes):
+    return f"{(minutes // 60) % 12 or 12}:{minutes % 60:02d}"
+
+
+def app_jumuah(mosque, row, friday):
+    """
+    The Jumu'ah times the app shows for a Friday, as minutes in a 12-hour day. The same rules, in the same order, as
+    Services/JumuaTimes.cs in the app: the timetable's Dhuhr, or its Dhuhr iqama ("12:30/13:15"), or the mosque's own or default
+    times for winter or summer. Keep the two the same when the app's rules change.
+    """
+    def minutes(value):
+        h, m = (value or "").strip().split(":")
+        return int(h) * 60 + int(m)
+
+    try:
+        athan = (row or {}).get("dhuhr") or ""
+        iqamas = [t for t in re.split(r"[/|,;]", (row or {}).get("dhuhr_jamat") or "") if t.strip()]
+        if mosque.get("UseTimetableZohrAthanJumua") and athan:
+            times = [minutes(athan)]
+        elif mosque.get("UseTimetableZohrIqamaJumua") and iqamas:
+            times = [minutes(t) for t in iqamas[:2]]
+        elif athan:
+            noon = datetime.datetime(friday.year, friday.month, friday.day, 12, tzinfo=zoneinfo.ZoneInfo("Europe/London"))
+            own = "Jumaa" if mosque.get("UseDefinedJumua") else "Default"
+            season = "Summer" if noon.dst() else "Winter"
+            first, second = (minutes(mosque.get(f"{own}{season}Time{n}")) for n in (1, 2))
+            if not mosque.get("AllowJumuaStartBeforeAthan"):
+                first = max(first, minutes(athan))
+            if mosque.get("UseDefinedJumua") and mosque.get("AutoAdjustSecondJumaaTimeToHour"):
+                second = max(second, first + 60)
+            times = [first, second]
+        else:
+            return []
+        return list(dict.fromkeys(t % 720 for t in times))
+    except (ValueError, AttributeError):
+        return []
+
+
+def jumuah_on_page(text):
+    """(times, third): the times from 11:45 to 3 pm written after the word Jumu'ah, up to the next prayer's name, and whether a third is named."""
+    times, third = [], False
+    for word in JUMUAH_WORD.finditer(text):
+        part = text[word.end():word.end() + JUMUAH_REACH]
+        stop = OTHER_PRAYER.search(part)
+        part = part[:stop.start()] if stop else part
+        here = []
+        for clock in JUMUAH_CLOCK.finditer(part):
+            hour, minute = int(clock[1]), int(clock[2] or 0)
+            if hour in (11, 12, 13, 14, 15, 1, 2, 3) and minute < 60:
+                value = (hour % 12) * 60 + minute
+                if value <= 180 or value >= 705:
+                    here.append(value)
+        times += here
+        # "3rd" counts only beside a time, so "3rd January" or the third line of an address is not a third Jumu'ah.
+        for m in THIRD.finditer(part):
+            if here and re.match(r"[^.]{0,60}?\d{1,2}\s?[:.]\s?\d{2}", part[m.end():]) \
+                    and not re.match(r"\s+(?:floor|" + MONTH_NAME.pattern.replace("(?<![a-z])", "") + ")", part[m.end():], re.I):
+                third = True
+    times = list(dict.fromkeys(times))
+    return (times, third) if len(times) <= JUMUAH_MOST else ([], False)
 
 
 class Timetables:
@@ -233,7 +313,8 @@ def download(address):
 
 def look_at(root, today, mosque):
     """Everything the website shows about one mosque today."""
-    result = {"opened": False, "error": "", "times": "not opened", "different": [], "page": "", "there": "", "files": {}, "last": None}
+    result = {"opened": False, "error": "", "times": "not opened", "different": [], "page": "", "there": "", "files": {}, "last": None,
+              "jumuah": None, "app_jumuah": []}  # [JUMUAH WATCH - 2026-12-30] added "jumuah" and "app_jumuah"
     tables = Timetables(root, mosque.get("DataLocation"))
     result["last"] = tables.last_day(today)
     website = (mosque.get("Website") or "").strip()
@@ -274,6 +355,22 @@ def look_at(root, today, mosque):
                 result["drawn"] = True
             if times in ("same", "different"):
                 break
+    # [JUMUAH WATCH - 2026-12-30] ADDED. The first page with Jumu'ah times decides, so that the same page is compared every day; another page
+    # is only used when it has all of the app's times. The home page is opened in Chrome when no page had any and that was not done above.
+    friday = today + datetime.timedelta((4 - today.weekday()) % 7)
+    result["app_jumuah"] = app_jumuah(mosque, tables.day(friday), friday)
+    for attempt in (1, 2):
+        for address, page_html in pages:
+            times, third = jumuah_on_page(base.parse(page_html)[0])
+            if times and (result["jumuah"] is None or (set(result["app_jumuah"]) <= set(times)
+                                                       and not set(result["app_jumuah"]) <= set(result["jumuah"][0]))):
+                result["jumuah"] = (times, third, address)
+        if result["jumuah"] or attempt == 2 or sum(1 for address, _ in pages if address == home_url) > 1:
+            break
+        page_html = drawn(home_url)
+        if not page_html:
+            break
+        pages.append((home_url, page_html))
     for key, address in candidate_files(pages):
         try:
             body = download(address)
@@ -317,6 +414,7 @@ def main():
         return base.plain(m.get("Name", "").split(" - ")[0].split(" – ")[0])
 
     different, waiting, files, ending, coverage = [], [], [], [], {}
+    fridays, friday_waiting, friday_same, friday_none = [], [], [], []  # [JUMUAH WATCH - 2026-12-30]
     for m, r in sorted(zip(mosques, results), key=lambda z: name(z[0])):
         place = m["DataLocation"]
         old = state.setdefault(place, {})
@@ -339,6 +437,30 @@ def main():
         elif r["times"] == "same":
             for k in ("different", "day", "told"):
                 old.pop(k, None)
+
+        # 4. Jumu'ah. [JUMUAH WATCH - 2026-12-30] ADDED. Same idea as 1: two checks (days) in a row, then told once.
+        if r["jumuah"] and r["app_jumuah"]:
+            times, third, page = r["jumuah"]
+            absent = [t for t in r["app_jumuah"] if t not in times]
+            before = old.get("jumuah")
+            why = (["the app's " + " and ".join(show(t) for t in absent) + " not on the page"] if absent else []) \
+                + (["a third Jumu'ah"] if third else []) \
+                + (["was " + ", ".join(show(t) for t in before)] if before and set(before) != set(times) else [])
+            now = [sorted(times), sorted(absent), third]
+            text = f"| {name(m)} | {', '.join(show(t) for t in r['app_jumuah'])} | {', '.join(show(t) for t in times)} | {'; '.join(why)} | {link(page)} |"
+            if not absent:
+                friday_same.append(name(m))
+            if old.get("jumuah_now") != now:
+                old["jumuah_now"], old["jumuah_day"] = now, today.isoformat()
+            settled = old["jumuah_day"] != today.isoformat()
+            if why and old.get("jumuah_told") != now:
+                (fridays if settled else friday_waiting).append(text)
+                if settled:
+                    old["jumuah_told"] = now
+            if settled or before is None:
+                old["jumuah"] = sorted(times)
+        elif r["opened"]:
+            friday_none.append(name(m))
 
         # 2. Timetable files.
         if r["opened"]:
@@ -374,6 +496,9 @@ def main():
     if different:
         news += ["", "### The website shows different times today", "", "The app's iqama time is not on the mosque's page. Seen on two checks in a row.", "",
                  "| Mosque | The app has | Times on the page | Page |", "|---|---|---|---|"] + different
+    if fridays:
+        news += ["", "### Jumu'ah times to look at", "", "Seen on two checks in a row. The page may also give the start of the khutbah, or both winter and summer.", "",
+                 "| Mosque | The app has | On the website | Why | Page |", "|---|---|---|---|---|"] + fridays
     if files:
         news += ["", "### New or changed timetable files", "", "Some will be posters rather than timetables.", "", "| Mosque | | File |", "|---|---|---|"] + files
     if ending:
@@ -382,7 +507,12 @@ def main():
     out = [f"# Changes to timetables in the app - check of {today.isoformat()}", ""] + (news or ["Nothing new."])
     if waiting:
         out += ["", "### Different today, reported if it is still so at the next check", "", "| Mosque | The app has | Times on the page | Page |", "|---|---|---|---|"] + waiting
+    if friday_waiting:
+        out += ["", "### Jumu'ah times to look at, reported if they are still so at the next check", "",
+                "| Mosque | The app has | On the website | Why | Page |", "|---|---|---|---|---|"] + friday_waiting
     out += ["", "### What could be compared today", ""]
+    out += [f"* **Jumu'ah times on the website include the app's: {len(friday_same)}** - {', '.join(friday_same)}",
+            f"* **No Jumu'ah times found on the website: {len(friday_none)}** - {', '.join(friday_none)}"]
     for k, label in (("same", "Times on the website match the app"), ("different", "Times differ"), ("starts only", "Only start times on the website"),
                      ("other times", "Times found, but not today's"), ("no times", "No times in the page itself (drawn with JavaScript, or a picture)"),
                      ("no timetable", "No timetable for today in the app"), ("not opened", "Website not opened")):
