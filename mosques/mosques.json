@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-30T13:30:12.000Z",
+  "timestamp": "2026-12-30T14:08:21.000Z",
   "mosques": [
     {
       "ID": 0,
@@ -2671,7 +2671,7 @@
       "AllowJumuaStartBeforeAthan": true,
       "AutoAdjustSecondJumaaTimeToHour": false,
       "UseTimetableZohrAthanJumua": false,
-      "UseTimetableZohrIqamaJumua": false,
+      "UseTimetableZohrIqamaJumua": true,
       "JumaaWinterTime1": "12:15",
       "JumaaWinterTime2": "13:00",
       "JumaaSummerTime1": "13:15",
