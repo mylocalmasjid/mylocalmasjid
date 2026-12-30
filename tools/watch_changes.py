@@ -87,6 +87,7 @@ OTHER_PRAYER = re.compile(r"\b(?:fajr|sunrise|shuruq|zuhr|dhuhr|zohr|dhuhur|asr|
 THIRD = re.compile(r"\b(?:3rd|third)\b", re.I)
 JUMUAH_CLOCK = re.compile(r"(?<![\d:.\-/])(\d{1,2})(?:\s?[:.]\s?(\d{2})(?!\d)(?![./-]\d)|(?=\s?pm\b))", re.I)
 JUMUAH_REACH = 260           # letters after the word in which its times are looked for
+NOT_ABOUT_JUMUAH = re.compile(r"course|class|event|ramad|ramaz|/20\d\d/", re.I)  # pages that mention Jumu'ah for another reason, or old news
 JUMUAH_MOST = 9              # more different times than this is a table of many Fridays, which says nothing about this one
 
 
@@ -129,8 +130,9 @@ def app_jumuah(mosque, row, friday):
 
 
 def jumuah_on_page(text):
-    """(times, third): the times from 11:45 to 3 pm written after the word Jumu'ah, up to the next prayer's name, and whether a third is named."""
-    times, third = [], False
+    """(times, third, words): the times from 11:45 to 3 pm written after the word Jumu'ah, up to the next prayer's name, whether a third
+    is named, and the website's own words, as they show at once whether the times are for summer, for the khutbah or simply old."""
+    times, third, words = [], False, ""
     for word in JUMUAH_WORD.finditer(text):
         part = text[word.end():word.end() + JUMUAH_REACH]
         stop = OTHER_PRAYER.search(part)
@@ -143,13 +145,15 @@ def jumuah_on_page(text):
                 if value <= 180 or value >= 705:
                     here.append(value)
         times += here
+        if here and len(words) < 200:
+            words += (" ... " if words else "") + text[max(0, word.start() - 30):word.end() + min(len(part), 150)].strip()
         # "3rd" counts only beside a time, so "3rd January" or the third line of an address is not a third Jumu'ah.
         for m in THIRD.finditer(part):
             if here and re.match(r"[^.]{0,60}?\d{1,2}\s?[:.]\s?\d{2}", part[m.end():]) \
                     and not re.match(r"\s+(?:floor|" + MONTH_NAME.pattern.replace("(?<![a-z])", "") + ")", part[m.end():], re.I):
                 third = True
     times = list(dict.fromkeys(times))
-    return (times, third) if len(times) <= JUMUAH_MOST else ([], False)
+    return (times, third, words) if len(times) <= JUMUAH_MOST else ([], False, "")
 
 
 class Timetables:
@@ -361,10 +365,12 @@ def look_at(root, today, mosque):
     result["app_jumuah"] = app_jumuah(mosque, tables.day(friday), friday)
     for attempt in (1, 2):
         for address, page_html in pages:
-            times, third = jumuah_on_page(base.parse(page_html)[0])
+            if address != home_url and NOT_ABOUT_JUMUAH.search(urllib.parse.urlparse(address).path):
+                continue
+            times, third, words = jumuah_on_page(base.parse(page_html)[0])
             if times and (result["jumuah"] is None or (set(result["app_jumuah"]) <= set(times)
                                                        and not set(result["app_jumuah"]) <= set(result["jumuah"][0]))):
-                result["jumuah"] = (times, third, address)
+                result["jumuah"] = (times, third, address, words)
         if result["jumuah"] or attempt == 2 or sum(1 for address, _ in pages if address == home_url) > 1:
             break
         page_html = drawn(home_url)
@@ -440,14 +446,14 @@ def main():
 
         # 4. Jumu'ah. [JUMUAH WATCH - 2026-12-30] ADDED. Same idea as 1: two checks (days) in a row, then told once.
         if r["jumuah"] and r["app_jumuah"]:
-            times, third, page = r["jumuah"]
+            times, third, page, words = r["jumuah"]
             absent = [t for t in r["app_jumuah"] if t not in times]
             before = old.get("jumuah")
             why = (["the app's " + " and ".join(show(t) for t in absent) + " not on the page"] if absent else []) \
                 + (["a third Jumu'ah"] if third else []) \
                 + (["was " + ", ".join(show(t) for t in before)] if before and set(before) != set(times) else [])
             now = [sorted(times), sorted(absent), third]
-            text = f"| {name(m)} | {', '.join(show(t) for t in r['app_jumuah'])} | {', '.join(show(t) for t in times)} | {'; '.join(why)} | {link(page)} |"
+            text = f"| {name(m)} | {', '.join(show(t) for t in r['app_jumuah'])} | {', '.join(show(t) for t in times)} | {'; '.join(why)} | {base.plain(words)[:360]} | {link(page)} |"
             if not absent:
                 friday_same.append(name(m))
             if old.get("jumuah_now") != now:
@@ -498,7 +504,7 @@ def main():
                  "| Mosque | The app has | Times on the page | Page |", "|---|---|---|---|"] + different
     if fridays:
         news += ["", "### Jumu'ah times to look at", "", "Seen on two checks in a row. The page may also give the start of the khutbah, or both winter and summer.", "",
-                 "| Mosque | The app has | On the website | Why | Page |", "|---|---|---|---|---|"] + fridays
+                 "| Mosque | The app has | On the website | Why | The website's words | Page |", "|---|---|---|---|---|---|"] + fridays
     if files:
         news += ["", "### New or changed timetable files", "", "Some will be posters rather than timetables.", "", "| Mosque | | File |", "|---|---|---|"] + files
     if ending:
@@ -509,7 +515,7 @@ def main():
         out += ["", "### Different today, reported if it is still so at the next check", "", "| Mosque | The app has | Times on the page | Page |", "|---|---|---|---|"] + waiting
     if friday_waiting:
         out += ["", "### Jumu'ah times to look at, reported if they are still so at the next check", "",
-                "| Mosque | The app has | On the website | Why | Page |", "|---|---|---|---|---|"] + friday_waiting
+                "| Mosque | The app has | On the website | Why | The website's words | Page |", "|---|---|---|---|---|---|"] + friday_waiting
     out += ["", "### What could be compared today", ""]
     out += [f"* **Jumu'ah times on the website include the app's: {len(friday_same)}** - {', '.join(friday_same)}",
             f"* **No Jumu'ah times found on the website: {len(friday_none)}** - {', '.join(friday_none)}"]
