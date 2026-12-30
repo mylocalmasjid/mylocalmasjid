@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-30T16:13:00.000Z",
+  "timestamp": "2026-12-30T16:15:00.000Z",
   "mosques": [
     {
       "ID": 0,
@@ -1661,12 +1661,12 @@
       "AutoAdjustSecondJumaaTimeToHour": false,
       "UseTimetableZohrAthanJumua": false,
       "UseTimetableZohrIqamaJumua": false,
-      "JumaaWinterTime1": "12:06",
-      "JumaaWinterTime2": "12:40",
+      "JumaaWinterTime1": "12:20",
+      "JumaaWinterTime2": "12:55",
       "JumaaSummerTime1": "13:20",
       "JumaaSummerTime2": "14:00",
-      "DefaultWinterTime1": "12:06",
-      "DefaultWinterTime2": "12:40",
+      "DefaultWinterTime1": "12:20",
+      "DefaultWinterTime2": "12:55",
       "DefaultSummerTime1": "13:20",
       "DefaultSummerTime2": "14:00",
       "Hanafi": true,
