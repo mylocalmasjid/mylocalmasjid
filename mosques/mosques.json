@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-30T14:19:55.000Z",
+  "timestamp": "2026-12-30T14:28:52.000Z",
   "mosques": [
     {
       "ID": 0,
@@ -1242,7 +1242,7 @@
       "ImageUrl": "lewisham_ic.png",
       "AlternateImageUrl": "prayertimesfilled.png",
       "DataLocation": "lewisham_ic",
-      "SecondJumua": true,
+      "SecondJumua": false,
       "UseDefinedJumua": false,
       "AllowJumuaStartBeforeAthan": true,
       "AutoAdjustSecondJumaaTimeToHour": false,
