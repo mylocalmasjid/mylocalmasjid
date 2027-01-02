@@ -1,5 +1,5 @@
 {
-  "timestamp": "2027-01-02T10:52:56.000Z",
+  "timestamp": "2027-01-02T10:58:04.000Z",
   "mosques": [
     {
       "ID": 0,
@@ -1618,7 +1618,7 @@
       "ImageUrl": "mile_end_bengali_mosque.jpg",
       "AlternateImageUrl": "prayertimesfilled.png",
       "DataLocation": "mile_end_bengali_mosque",
-      "SecondJumua": false,
+      "SecondJumua": true,
       "UseDefinedJumua": false,
       "AllowJumuaStartBeforeAthan": true,
       "AutoAdjustSecondJumaaTimeToHour": false,
