@@ -1,6 +1,6 @@
 {
   "city": "london",
-  "timestamp": "2026-12-27T20:22:41.000Z",
+  "timestamp": "2027-01-02T10:40:48.000Z",
   "times": {
     "2027-01-01": {
       "date": "2027-01-01",
@@ -116,7 +116,7 @@
       "dhuhr_jamat": "13:00",
       "asr": "14:23",
       "asr_2": "14:23",
-      "asr_jamat": "14:45",
+      "asr_jamat": "15:00",
       "magrib": "16:13",
       "magrib_jamat": "16:13",
       "isha": "17:48",
@@ -131,7 +131,7 @@
       "dhuhr_jamat": "13:00",
       "asr": "14:24",
       "asr_2": "14:24",
-      "asr_jamat": "14:45",
+      "asr_jamat": "15:00",
       "magrib": "16:15",
       "magrib_jamat": "16:15",
       "isha": "17:49",
@@ -146,7 +146,7 @@
       "dhuhr_jamat": "13:00",
       "asr": "14:25",
       "asr_2": "14:25",
-      "asr_jamat": "14:45",
+      "asr_jamat": "15:00",
       "magrib": "16:16",
       "magrib_jamat": "16:16",
       "isha": "17:50",
@@ -161,7 +161,7 @@
       "dhuhr_jamat": "13:00",
       "asr": "14:27",
       "asr_2": "14:27",
-      "asr_jamat": "14:45",
+      "asr_jamat": "15:00",
       "magrib": "16:17",
       "magrib_jamat": "16:17",
       "isha": "17:51",
@@ -176,7 +176,7 @@
       "dhuhr_jamat": "13:00",
       "asr": "14:28",
       "asr_2": "14:28",
-      "asr_jamat": "14:45",
+      "asr_jamat": "15:00",
       "magrib": "16:19",
       "magrib_jamat": "16:19",
       "isha": "17:53",
@@ -191,7 +191,7 @@
       "dhuhr_jamat": "13:00",
       "asr": "14:29",
       "asr_2": "14:29",
-      "asr_jamat": "14:45",
+      "asr_jamat": "15:00",
       "magrib": "16:20",
       "magrib_jamat": "16:20",
       "isha": "17:54",
@@ -206,7 +206,7 @@
       "dhuhr_jamat": "13:00",
       "asr": "14:31",
       "asr_2": "14:31",
-      "asr_jamat": "14:45",
+      "asr_jamat": "15:00",
       "magrib": "16:22",
       "magrib_jamat": "16:22",
       "isha": "17:55",
@@ -455,7 +455,7 @@
     "2027-01-31": {
       "date": "2027-01-31",
       "fajr": "06:03",
-      "fajr_jamat": "06:45",
+      "fajr_jamat": "06:30",
       "sunrise": "07:41",
       "dhuhr": "12:19",
       "dhuhr_jamat": "13:00",
@@ -470,7 +470,7 @@
     "2027-02-01": {
       "date": "2027-02-01",
       "fajr": "06:02",
-      "fajr_jamat": "06:45",
+      "fajr_jamat": "06:30",
       "sunrise": "07:40",
       "dhuhr": "12:19",
       "dhuhr_jamat": "13:00",
@@ -485,7 +485,7 @@
     "2027-02-02": {
       "date": "2027-02-02",
       "fajr": "06:00",
-      "fajr_jamat": "06:45",
+      "fajr_jamat": "06:30",
       "sunrise": "07:38",
       "dhuhr": "12:19",
       "dhuhr_jamat": "13:00",
@@ -500,7 +500,7 @@
     "2027-02-03": {
       "date": "2027-02-03",
       "fajr": "05:59",
-      "fajr_jamat": "06:45",
+      "fajr_jamat": "06:30",
       "sunrise": "07:36",
       "dhuhr": "12:19",
       "dhuhr_jamat": "13:00",
@@ -515,7 +515,7 @@
     "2027-02-04": {
       "date": "2027-02-04",
       "fajr": "05:57",
-      "fajr_jamat": "06:45",
+      "fajr_jamat": "06:30",
       "sunrise": "07:35",
       "dhuhr": "12:19",
       "dhuhr_jamat": "13:00",
@@ -530,7 +530,7 @@
     "2027-02-05": {
       "date": "2027-02-05",
       "fajr": "05:56",
-      "fajr_jamat": "06:45",
+      "fajr_jamat": "06:30",
       "sunrise": "07:33",
       "dhuhr": "12:20",
       "dhuhr_jamat": "13:00",
@@ -545,7 +545,7 @@
     "2027-02-06": {
       "date": "2027-02-06",
       "fajr": "05:54",
-      "fajr_jamat": "06:45",
+      "fajr_jamat": "06:30",
       "sunrise": "07:32",
       "dhuhr": "12:20",
       "dhuhr_jamat": "13:00",
@@ -560,7 +560,7 @@
     "2027-02-07": {
       "date": "2027-02-07",
       "fajr": "05:53",
-      "fajr_jamat": "06:45",
+      "fajr_jamat": "06:30",
       "sunrise": "07:30",
       "dhuhr": "12:20",
       "dhuhr_jamat": "13:00",
@@ -569,13 +569,13 @@
       "asr_jamat": "15:45",
       "magrib": "17:03",
       "magrib_jamat": "17:03",
-      "isha": "18:31",
+      "isha": "18:30",
       "isha_jamat": "19:00"
     },
     "2027-02-08": {
       "date": "2027-02-08",
       "fajr": "05:51",
-      "fajr_jamat": "06:10",
+      "fajr_jamat": "06:11",
       "sunrise": "07:28",
       "dhuhr": "12:20",
       "dhuhr_jamat": "13:00",
@@ -583,14 +583,14 @@
       "asr_2": "15:12",
       "asr_jamat": "15:45",
       "magrib": "17:05",
-      "magrib_jamat": "17:05",
+      "magrib_jamat": "17:15",
       "isha": "18:33",
-      "isha_jamat": "19:45"
+      "isha_jamat": "20:00"
     },
     "2027-02-09": {
       "date": "2027-02-09",
       "fajr": "05:49",
-      "fajr_jamat": "06:10",
+      "fajr_jamat": "06:09",
       "sunrise": "07:26",
       "dhuhr": "12:20",
       "dhuhr_jamat": "13:00",
@@ -598,14 +598,14 @@
       "asr_2": "15:13",
       "asr_jamat": "15:45",
       "magrib": "17:07",
-      "magrib_jamat": "17:07",
+      "magrib_jamat": "17:17",
       "isha": "18:34",
-      "isha_jamat": "19:45"
+      "isha_jamat": "20:00"
     },
     "2027-02-10": {
       "date": "2027-02-10",
       "fajr": "05:48",
-      "fajr_jamat": "06:10",
+      "fajr_jamat": "06:08",
       "sunrise": "07:25",
       "dhuhr": "12:20",
       "dhuhr_jamat": "13:00",
@@ -613,14 +613,14 @@
       "asr_2": "15:15",
       "asr_jamat": "15:45",
       "magrib": "17:09",
-      "magrib_jamat": "17:09",
+      "magrib_jamat": "17:19",
       "isha": "18:36",
-      "isha_jamat": "19:45"
+      "isha_jamat": "20:00"
     },
     "2027-02-11": {
       "date": "2027-02-11",
       "fajr": "05:46",
-      "fajr_jamat": "06:05",
+      "fajr_jamat": "06:06",
       "sunrise": "07:23",
       "dhuhr": "12:20",
       "dhuhr_jamat": "13:00",
@@ -628,14 +628,14 @@
       "asr_2": "15:17",
       "asr_jamat": "15:45",
       "magrib": "17:11",
-      "magrib_jamat": "17:11",
+      "magrib_jamat": "17:21",
       "isha": "18:37",
-      "isha_jamat": "19:45"
+      "isha_jamat": "20:00"
     },
     "2027-02-12": {
       "date": "2027-02-12",
       "fajr": "05:44",
-      "fajr_jamat": "06:05",
+      "fajr_jamat": "06:04",
       "sunrise": "07:21",
       "dhuhr": "12:20",
       "dhuhr_jamat": "13:00",
@@ -643,14 +643,14 @@
       "asr_2": "15:19",
       "asr_jamat": "16:00",
       "magrib": "17:13",
-      "magrib_jamat": "17:13",
+      "magrib_jamat": "17:23",
       "isha": "18:39",
-      "isha_jamat": "19:45"
+      "isha_jamat": "20:00"
     },
     "2027-02-13": {
       "date": "2027-02-13",
       "fajr": "05:42",
-      "fajr_jamat": "06:00",
+      "fajr_jamat": "06:02",
       "sunrise": "07:19",
       "dhuhr": "12:20",
       "dhuhr_jamat": "13:00",
@@ -658,14 +658,14 @@
       "asr_2": "15:20",
       "asr_jamat": "16:00",
       "magrib": "17:14",
-      "magrib_jamat": "17:14",
+      "magrib_jamat": "17:24",
       "isha": "18:40",
-      "isha_jamat": "19:45"
+      "isha_jamat": "20:00"
     },
     "2027-02-14": {
       "date": "2027-02-14",
       "fajr": "05:41",
-      "fajr_jamat": "06:00",
+      "fajr_jamat": "06:01",
       "sunrise": "07:17",
       "dhuhr": "12:20",
       "dhuhr_jamat": "13:00",
@@ -673,14 +673,14 @@
       "asr_2": "15:22",
       "asr_jamat": "16:00",
       "magrib": "17:16",
-      "magrib_jamat": "17:16",
+      "magrib_jamat": "17:26",
       "isha": "18:42",
-      "isha_jamat": "19:45"
+      "isha_jamat": "20:00"
     },
     "2027-02-15": {
       "date": "2027-02-15",
       "fajr": "05:39",
-      "fajr_jamat": "06:00",
+      "fajr_jamat": "05:59",
       "sunrise": "07:15",
       "dhuhr": "12:20",
       "dhuhr_jamat": "13:00",
@@ -688,14 +688,14 @@
       "asr_2": "15:24",
       "asr_jamat": "16:00",
       "magrib": "17:18",
-      "magrib_jamat": "17:18",
+      "magrib_jamat": "17:28",
       "isha": "18:44",
-      "isha_jamat": "19:45"
+      "isha_jamat": "20:00"
     },
     "2027-02-16": {
       "date": "2027-02-16",
       "fajr": "05:37",
-      "fajr_jamat": "05:55",
+      "fajr_jamat": "05:57",
       "sunrise": "07:13",
       "dhuhr": "12:20",
       "dhuhr_jamat": "13:00",
@@ -703,9 +703,9 @@
       "asr_2": "15:25",
       "asr_jamat": "16:00",
       "magrib": "17:20",
-      "magrib_jamat": "17:20",
+      "magrib_jamat": "17:30",
       "isha": "18:45",
-      "isha_jamat": "19:45"
+      "isha_jamat": "20:00"
     },
     "2027-02-17": {
       "date": "2027-02-17",
@@ -718,14 +718,14 @@
       "asr_2": "15:27",
       "asr_jamat": "16:00",
       "magrib": "17:22",
-      "magrib_jamat": "17:22",
+      "magrib_jamat": "17:32",
       "isha": "18:47",
-      "isha_jamat": "19:45"
+      "isha_jamat": "20:00"
     },
     "2027-02-18": {
       "date": "2027-02-18",
       "fajr": "05:33",
-      "fajr_jamat": "05:55",
+      "fajr_jamat": "05:53",
       "sunrise": "07:09",
       "dhuhr": "12:20",
       "dhuhr_jamat": "13:00",
@@ -733,14 +733,14 @@
       "asr_2": "15:29",
       "asr_jamat": "16:00",
       "magrib": "17:23",
-      "magrib_jamat": "17:23",
+      "magrib_jamat": "17:33",
       "isha": "18:48",
-      "isha_jamat": "19:45"
+      "isha_jamat": "20:00"
     },
     "2027-02-19": {
       "date": "2027-02-19",
       "fajr": "05:31",
-      "fajr_jamat": "05:50",
+      "fajr_jamat": "05:51",
       "sunrise": "07:08",
       "dhuhr": "12:20",
       "dhuhr_jamat": "13:00",
@@ -748,14 +748,14 @@
       "asr_2": "15:30",
       "asr_jamat": "16:15",
       "magrib": "17:25",
-      "magrib_jamat": "17:25",
+      "magrib_jamat": "17:35",
       "isha": "18:50",
-      "isha_jamat": "19:45"
+      "isha_jamat": "20:00"
     },
     "2027-02-20": {
       "date": "2027-02-20",
       "fajr": "05:29",
-      "fajr_jamat": "05:50",
+      "fajr_jamat": "05:49",
       "sunrise": "07:06",
       "dhuhr": "12:19",
       "dhuhr_jamat": "13:00",
@@ -763,14 +763,14 @@
       "asr_2": "15:32",
       "asr_jamat": "16:15",
       "magrib": "17:27",
-      "magrib_jamat": "17:27",
+      "magrib_jamat": "17:37",
       "isha": "18:52",
-      "isha_jamat": "19:45"
+      "isha_jamat": "20:00"
     },
     "2027-02-21": {
       "date": "2027-02-21",
       "fajr": "05:28",
-      "fajr_jamat": "05:50",
+      "fajr_jamat": "05:48",
       "sunrise": "07:04",
       "dhuhr": "12:19",
       "dhuhr_jamat": "13:00",
@@ -778,14 +778,14 @@
       "asr_2": "15:34",
       "asr_jamat": "16:15",
       "magrib": "17:29",
-      "magrib_jamat": "17:29",
+      "magrib_jamat": "17:39",
       "isha": "18:53",
-      "isha_jamat": "19:45"
+      "isha_jamat": "20:00"
     },
     "2027-02-22": {
       "date": "2027-02-22",
       "fajr": "05:26",
-      "fajr_jamat": "05:45",
+      "fajr_jamat": "05:46",
       "sunrise": "07:01",
       "dhuhr": "12:19",
       "dhuhr_jamat": "13:00",
@@ -793,14 +793,14 @@
       "asr_2": "15:35",
       "asr_jamat": "16:15",
       "magrib": "17:31",
-      "magrib_jamat": "17:31",
+      "magrib_jamat": "17:41",
       "isha": "18:55",
-      "isha_jamat": "19:45"
+      "isha_jamat": "20:00"
     },
     "2027-02-23": {
       "date": "2027-02-23",
       "fajr": "05:24",
-      "fajr_jamat": "05:45",
+      "fajr_jamat": "05:44",
       "sunrise": "06:59",
       "dhuhr": "12:19",
       "dhuhr_jamat": "13:00",
@@ -808,14 +808,14 @@
       "asr_2": "15:37",
       "asr_jamat": "16:15",
       "magrib": "17:33",
-      "magrib_jamat": "17:33",
+      "magrib_jamat": "17:43",
       "isha": "18:56",
-      "isha_jamat": "19:45"
+      "isha_jamat": "20:00"
     },
     "2027-02-24": {
       "date": "2027-02-24",
       "fajr": "05:22",
-      "fajr_jamat": "05:40",
+      "fajr_jamat": "05:42",
       "sunrise": "06:57",
       "dhuhr": "12:19",
       "dhuhr_jamat": "13:00",
@@ -823,9 +823,9 @@
       "asr_2": "15:39",
       "asr_jamat": "16:15",
       "magrib": "17:34",
-      "magrib_jamat": "17:34",
+      "magrib_jamat": "17:44",
       "isha": "18:58",
-      "isha_jamat": "19:45"
+      "isha_jamat": "20:00"
     },
     "2027-02-25": {
       "date": "2027-02-25",
@@ -838,14 +838,14 @@
       "asr_2": "15:40",
       "asr_jamat": "16:15",
       "magrib": "17:36",
-      "magrib_jamat": "17:36",
+      "magrib_jamat": "17:46",
       "isha": "18:59",
-      "isha_jamat": "19:45"
+      "isha_jamat": "20:00"
     },
     "2027-02-26": {
       "date": "2027-02-26",
       "fajr": "05:18",
-      "fajr_jamat": "05:40",
+      "fajr_jamat": "05:38",
       "sunrise": "06:53",
       "dhuhr": "12:19",
       "dhuhr_jamat": "13:00",
@@ -853,14 +853,14 @@
       "asr_2": "15:42",
       "asr_jamat": "16:30",
       "magrib": "17:38",
-      "magrib_jamat": "17:38",
+      "magrib_jamat": "17:48",
       "isha": "19:01",
-      "isha_jamat": "19:45"
+      "isha_jamat": "20:00"
     },
     "2027-02-27": {
       "date": "2027-02-27",
       "fajr": "05:16",
-      "fajr_jamat": "05:35",
+      "fajr_jamat": "05:36",
       "sunrise": "06:51",
       "dhuhr": "12:19",
       "dhuhr_jamat": "13:00",
@@ -868,14 +868,14 @@
       "asr_2": "15:43",
       "asr_jamat": "16:30",
       "magrib": "17:40",
-      "magrib_jamat": "17:40",
+      "magrib_jamat": "17:50",
       "isha": "19:02",
-      "isha_jamat": "19:45"
+      "isha_jamat": "20:00"
     },
     "2027-02-28": {
       "date": "2027-02-28",
       "fajr": "05:14",
-      "fajr_jamat": "05:35",
+      "fajr_jamat": "05:34",
       "sunrise": "06:49",
       "dhuhr": "12:18",
       "dhuhr_jamat": "13:00",
@@ -883,14 +883,14 @@
       "asr_2": "15:45",
       "asr_jamat": "16:30",
       "magrib": "17:41",
-      "magrib_jamat": "17:41",
+      "magrib_jamat": "17:51",
       "isha": "19:04",
-      "isha_jamat": "19:45"
+      "isha_jamat": "20:00"
     },
     "2027-03-01": {
       "date": "2027-03-01",
       "fajr": "05:12",
-      "fajr_jamat": "05:30",
+      "fajr_jamat": "05:32",
       "sunrise": "06:47",
       "dhuhr": "12:18",
       "dhuhr_jamat": "13:00",
@@ -898,9 +898,9 @@
       "asr_2": "15:46",
       "asr_jamat": "16:30",
       "magrib": "17:43",
-      "magrib_jamat": "17:43",
+      "magrib_jamat": "17:53",
       "isha": "19:06",
-      "isha_jamat": "19:45"
+      "isha_jamat": "20:00"
     },
     "2027-03-02": {
       "date": "2027-03-02",
@@ -913,14 +913,14 @@
       "asr_2": "15:48",
       "asr_jamat": "16:30",
       "magrib": "17:45",
-      "magrib_jamat": "17:45",
+      "magrib_jamat": "17:55",
       "isha": "19:07",
-      "isha_jamat": "19:45"
+      "isha_jamat": "20:00"
     },
     "2027-03-03": {
       "date": "2027-03-03",
       "fajr": "05:08",
-      "fajr_jamat": "05:30",
+      "fajr_jamat": "05:28",
       "sunrise": "06:43",
       "dhuhr": "12:18",
       "dhuhr_jamat": "13:00",
@@ -928,9 +928,9 @@
       "asr_2": "15:50",
       "asr_jamat": "16:30",
       "magrib": "17:47",
-      "magrib_jamat": "17:47",
+      "magrib_jamat": "17:57",
       "isha": "19:09",
-      "isha_jamat": "19:45"
+      "isha_jamat": "20:00"
     },
     "2027-03-04": {
       "date": "2027-03-04",
@@ -943,14 +943,14 @@
       "asr_2": "15:51",
       "asr_jamat": "16:30",
       "magrib": "17:49",
-      "magrib_jamat": "17:49",
+      "magrib_jamat": "17:59",
       "isha": "19:10",
-      "isha_jamat": "19:45"
+      "isha_jamat": "20:00"
     },
     "2027-03-05": {
       "date": "2027-03-05",
       "fajr": "05:03",
-      "fajr_jamat": "05:25",
+      "fajr_jamat": "05:23",
       "sunrise": "06:38",
       "dhuhr": "12:17",
       "dhuhr_jamat": "13:00",
@@ -958,14 +958,14 @@
       "asr_2": "15:53",
       "asr_jamat": "16:30",
       "magrib": "17:50",
-      "magrib_jamat": "17:50",
+      "magrib_jamat": "18:00",
       "isha": "19:12",
-      "isha_jamat": "19:45"
+      "isha_jamat": "20:00"
     },
     "2027-03-06": {
       "date": "2027-03-06",
       "fajr": "05:01",
-      "fajr_jamat": "05:20",
+      "fajr_jamat": "05:21",
       "sunrise": "06:36",
       "dhuhr": "12:17",
       "dhuhr_jamat": "13:00",
@@ -973,14 +973,14 @@
       "asr_2": "15:54",
       "asr_jamat": "16:30",
       "magrib": "17:52",
-      "magrib_jamat": "17:52",
+      "magrib_jamat": "18:02",
       "isha": "19:13",
-      "isha_jamat": "19:45"
+      "isha_jamat": "20:00"
     },
     "2027-03-07": {
       "date": "2027-03-07",
       "fajr": "04:59",
-      "fajr_jamat": "05:20",
+      "fajr_jamat": "05:19",
       "sunrise": "06:34",
       "dhuhr": "12:17",
       "dhuhr_jamat": "13:00",
@@ -988,14 +988,14 @@
       "asr_2": "15:56",
       "asr_jamat": "16:30",
       "magrib": "17:54",
-      "magrib_jamat": "17:54",
+      "magrib_jamat": "18:04",
       "isha": "19:15",
-      "isha_jamat": "19:45"
+      "isha_jamat": "20:00"
     },
     "2027-03-08": {
       "date": "2027-03-08",
       "fajr": "04:57",
-      "fajr_jamat": "05:15",
+      "fajr_jamat": "05:17",
       "sunrise": "06:32",
       "dhuhr": "12:17",
       "dhuhr_jamat": "13:00",
@@ -1003,9 +1003,9 @@
       "asr_2": "15:57",
       "asr_jamat": "16:30",
       "magrib": "17:56",
-      "magrib_jamat": "17:56",
+      "magrib_jamat": "18:06",
       "isha": "19:16",
-      "isha_jamat": "19:45"
+      "isha_jamat": "20:00"
     },
     "2027-03-09": {
       "date": "2027-03-09",
@@ -1020,12 +1020,12 @@
       "magrib": "17:57",
       "magrib_jamat": "17:57",
       "isha": "19:18",
-      "isha_jamat": "19:40"
+      "isha_jamat": "20:00"
     },
     "2027-03-10": {
       "date": "2027-03-10",
       "fajr": "04:53",
-      "fajr_jamat": "05:40",
+      "fajr_jamat": "05:45",
       "sunrise": "06:27",
       "dhuhr": "12:16",
       "dhuhr_jamat": "13:00",
@@ -1035,12 +1035,12 @@
       "magrib": "17:59",
       "magrib_jamat": "17:59",
       "isha": "19:19",
-      "isha_jamat": "19:40"
+      "isha_jamat": "20:00"
     },
     "2027-03-11": {
       "date": "2027-03-11",
       "fajr": "04:51",
-      "fajr_jamat": "05:40",
+      "fajr_jamat": "05:45",
       "sunrise": "06:25",
       "dhuhr": "12:16",
       "dhuhr_jamat": "13:00",
@@ -1050,27 +1050,27 @@
       "magrib": "18:01",
       "magrib_jamat": "18:01",
       "isha": "19:21",
-      "isha_jamat": "19:45"
+      "isha_jamat": "20:00"
     },
     "2027-03-12": {
       "date": "2027-03-12",
       "fajr": "04:48",
-      "fajr_jamat": "05:35",
+      "fajr_jamat": "05:30",
       "sunrise": "06:23",
       "dhuhr": "12:16",
       "dhuhr_jamat": "13:00",
       "asr": "16:03",
       "asr_2": "16:03",
-      "asr_jamat": "16:45",
+      "asr_jamat": "16:30",
       "magrib": "18:02",
       "magrib_jamat": "18:02",
       "isha": "19:22",
-      "isha_jamat": "19:45"
+      "isha_jamat": "20:00"
     },
     "2027-03-13": {
       "date": "2027-03-13",
       "fajr": "04:46",
-      "fajr_jamat": "05:35",
+      "fajr_jamat": "05:30",
       "sunrise": "06:20",
       "dhuhr": "12:15",
       "dhuhr_jamat": "13:00",
@@ -1080,7 +1080,7 @@
       "magrib": "18:04",
       "magrib_jamat": "18:04",
       "isha": "19:24",
-      "isha_jamat": "19:45"
+      "isha_jamat": "20:00"
     },
     "2027-03-14": {
       "date": "2027-03-14",
@@ -1095,7 +1095,7 @@
       "magrib": "18:06",
       "magrib_jamat": "18:06",
       "isha": "19:25",
-      "isha_jamat": "19:50"
+      "isha_jamat": "20:00"
     },
     "2027-03-15": {
       "date": "2027-03-15",
@@ -1110,7 +1110,7 @@
       "magrib": "18:08",
       "magrib_jamat": "18:08",
       "isha": "19:26",
-      "isha_jamat": "19:50"
+      "isha_jamat": "20:00"
     },
     "2027-03-16": {
       "date": "2027-03-16",
@@ -1125,12 +1125,12 @@
       "magrib": "18:09",
       "magrib_jamat": "18:09",
       "isha": "19:28",
-      "isha_jamat": "19:50"
+      "isha_jamat": "20:00"
     },
     "2027-03-17": {
       "date": "2027-03-17",
       "fajr": "04:38",
-      "fajr_jamat": "05:25",
+      "fajr_jamat": "05:30",
       "sunrise": "06:11",
       "dhuhr": "12:14",
       "dhuhr_jamat": "13:00",
@@ -1140,12 +1140,12 @@
       "magrib": "18:11",
       "magrib_jamat": "18:11",
       "isha": "19:29",
-      "isha_jamat": "19:50"
+      "isha_jamat": "20:00"
     },
     "2027-03-18": {
       "date": "2027-03-18",
       "fajr": "04:35",
-      "fajr_jamat": "05:25",
+      "fajr_jamat": "05:30",
       "sunrise": "06:09",
       "dhuhr": "12:14",
       "dhuhr_jamat": "13:00",
@@ -1155,7 +1155,7 @@
       "magrib": "18:13",
       "magrib_jamat": "18:13",
       "isha": "19:31",
-      "isha_jamat": "19:55"
+      "isha_jamat": "20:00"
     },
     "2027-03-19": {
       "date": "2027-03-19",
@@ -1301,7 +1301,7 @@
       "dhuhr_jamat": "13:30",
       "asr": "17:25",
       "asr_2": "17:25",
-      "asr_jamat": "18:15",
+      "asr_jamat": "18:00",
       "magrib": "19:30",
       "magrib_jamat": "19:30",
       "isha": "20:45",
@@ -1316,7 +1316,7 @@
       "dhuhr_jamat": "13:30",
       "asr": "17:26",
       "asr_2": "17:26",
-      "asr_jamat": "18:15",
+      "asr_jamat": "18:00",
       "magrib": "19:31",
       "magrib_jamat": "19:31",
       "isha": "20:47",
@@ -1331,7 +1331,7 @@
       "dhuhr_jamat": "13:30",
       "asr": "17:27",
       "asr_2": "17:27",
-      "asr_jamat": "18:15",
+      "asr_jamat": "18:00",
       "magrib": "19:33",
       "magrib_jamat": "19:33",
       "isha": "20:48",
@@ -1346,7 +1346,7 @@
       "dhuhr_jamat": "13:30",
       "asr": "17:28",
       "asr_2": "17:28",
-      "asr_jamat": "18:15",
+      "asr_jamat": "18:00",
       "magrib": "19:35",
       "magrib_jamat": "19:35",
       "isha": "20:50",
@@ -1361,7 +1361,7 @@
       "dhuhr_jamat": "13:30",
       "asr": "17:30",
       "asr_2": "17:30",
-      "asr_jamat": "18:15",
+      "asr_jamat": "18:00",
       "magrib": "19:36",
       "magrib_jamat": "19:36",
       "isha": "20:51",
@@ -1376,11 +1376,11 @@
       "dhuhr_jamat": "13:30",
       "asr": "17:31",
       "asr_2": "17:31",
-      "asr_jamat": "18:15",
+      "asr_jamat": "18:00",
       "magrib": "19:38",
       "magrib_jamat": "19:38",
       "isha": "20:53",
-      "isha_jamat": "21:30"
+      "isha_jamat": "21:15"
     },
     "2027-04-03": {
       "date": "2027-04-03",
@@ -1391,11 +1391,11 @@
       "dhuhr_jamat": "13:30",
       "asr": "17:32",
       "asr_2": "17:32",
-      "asr_jamat": "18:15",
+      "asr_jamat": "18:00",
       "magrib": "19:40",
       "magrib_jamat": "19:40",
       "isha": "20:54",
-      "isha_jamat": "21:30"
+      "isha_jamat": "21:15"
     },
     "2027-04-04": {
       "date": "2027-04-04",
@@ -1406,11 +1406,11 @@
       "dhuhr_jamat": "13:30",
       "asr": "17:33",
       "asr_2": "17:33",
-      "asr_jamat": "18:15",
+      "asr_jamat": "18:00",
       "magrib": "19:41",
       "magrib_jamat": "19:41",
       "isha": "20:56",
-      "isha_jamat": "21:30"
+      "isha_jamat": "21:15"
     },
     "2027-04-05": {
       "date": "2027-04-05",
@@ -1421,11 +1421,11 @@
       "dhuhr_jamat": "13:30",
       "asr": "17:35",
       "asr_2": "17:35",
-      "asr_jamat": "18:15",
+      "asr_jamat": "18:00",
       "magrib": "19:43",
       "magrib_jamat": "19:43",
       "isha": "20:57",
-      "isha_jamat": "21:30"
+      "isha_jamat": "21:15"
     },
     "2027-04-06": {
       "date": "2027-04-06",
@@ -1436,11 +1436,11 @@
       "dhuhr_jamat": "13:30",
       "asr": "17:36",
       "asr_2": "17:36",
-      "asr_jamat": "18:15",
+      "asr_jamat": "18:00",
       "magrib": "19:45",
       "magrib_jamat": "19:45",
       "isha": "20:58",
-      "isha_jamat": "21:30"
+      "isha_jamat": "21:15"
     },
     "2027-04-07": {
       "date": "2027-04-07",
@@ -1451,11 +1451,11 @@
       "dhuhr_jamat": "13:30",
       "asr": "17:37",
       "asr_2": "17:37",
-      "asr_jamat": "18:15",
+      "asr_jamat": "18:00",
       "magrib": "19:46",
       "magrib_jamat": "19:46",
       "isha": "21:00",
-      "isha_jamat": "21:30"
+      "isha_jamat": "21:15"
     },
     "2027-04-08": {
       "date": "2027-04-08",
@@ -1466,11 +1466,11 @@
       "dhuhr_jamat": "13:30",
       "asr": "17:38",
       "asr_2": "17:38",
-      "asr_jamat": "18:15",
+      "asr_jamat": "18:00",
       "magrib": "19:48",
       "magrib_jamat": "19:48",
       "isha": "21:01",
-      "isha_jamat": "21:30"
+      "isha_jamat": "21:15"
     },
     "2027-04-09": {
       "date": "2027-04-09",
@@ -1481,11 +1481,11 @@
       "dhuhr_jamat": "13:30",
       "asr": "17:39",
       "asr_2": "17:39",
-      "asr_jamat": "18:15",
+      "asr_jamat": "18:00",
       "magrib": "19:50",
       "magrib_jamat": "19:50",
       "isha": "21:03",
-      "isha_jamat": "21:45"
+      "isha_jamat": "21:30"
     },
     "2027-04-10": {
       "date": "2027-04-10",
@@ -1496,11 +1496,11 @@
       "dhuhr_jamat": "13:30",
       "asr": "17:41",
       "asr_2": "17:41",
-      "asr_jamat": "18:15",
+      "asr_jamat": "18:00",
       "magrib": "19:51",
       "magrib_jamat": "19:51",
       "isha": "21:04",
-      "isha_jamat": "21:45"
+      "isha_jamat": "21:30"
     },
     "2027-04-11": {
       "date": "2027-04-11",
@@ -1511,11 +1511,11 @@
       "dhuhr_jamat": "13:30",
       "asr": "17:42",
       "asr_2": "17:42",
-      "asr_jamat": "18:15",
+      "asr_jamat": "18:00",
       "magrib": "19:53",
       "magrib_jamat": "19:53",
       "isha": "21:06",
-      "isha_jamat": "21:45"
+      "isha_jamat": "21:30"
     },
     "2027-04-12": {
       "date": "2027-04-12",
@@ -1526,11 +1526,11 @@
       "dhuhr_jamat": "13:30",
       "asr": "17:43",
       "asr_2": "17:43",
-      "asr_jamat": "18:15",
+      "asr_jamat": "18:00",
       "magrib": "19:55",
       "magrib_jamat": "19:55",
       "isha": "21:07",
-      "isha_jamat": "21:45"
+      "isha_jamat": "21:30"
     },
     "2027-04-13": {
       "date": "2027-04-13",
@@ -1541,11 +1541,11 @@
       "dhuhr_jamat": "13:30",
       "asr": "17:44",
       "asr_2": "17:44",
-      "asr_jamat": "18:15",
+      "asr_jamat": "18:00",
       "magrib": "19:56",
       "magrib_jamat": "19:56",
       "isha": "21:08",
-      "isha_jamat": "21:45"
+      "isha_jamat": "21:30"
     },
     "2027-04-14": {
       "date": "2027-04-14",
@@ -1556,11 +1556,11 @@
       "dhuhr_jamat": "13:30",
       "asr": "17:45",
       "asr_2": "17:45",
-      "asr_jamat": "18:15",
+      "asr_jamat": "18:00",
       "magrib": "19:58",
       "magrib_jamat": "19:58",
       "isha": "21:10",
-      "isha_jamat": "21:45"
+      "isha_jamat": "21:30"
     },
     "2027-04-15": {
       "date": "2027-04-15",
@@ -1571,11 +1571,11 @@
       "dhuhr_jamat": "13:30",
       "asr": "17:46",
       "asr_2": "17:46",
-      "asr_jamat": "18:15",
+      "asr_jamat": "18:00",
       "magrib": "20:00",
       "magrib_jamat": "20:00",
       "isha": "21:11",
-      "isha_jamat": "21:45"
+      "isha_jamat": "21:30"
     },
     "2027-04-16": {
       "date": "2027-04-16",
@@ -1695,7 +1695,7 @@
       "magrib": "20:13",
       "magrib_jamat": "20:13",
       "isha": "21:23",
-      "isha_jamat": "22:00"
+      "isha_jamat": "21:45"
     },
     "2027-04-24": {
       "date": "2027-04-24",
@@ -1710,7 +1710,7 @@
       "magrib": "20:15",
       "magrib_jamat": "20:15",
       "isha": "21:24",
-      "isha_jamat": "22:00"
+      "isha_jamat": "21:45"
     },
     "2027-04-25": {
       "date": "2027-04-25",
@@ -1725,7 +1725,7 @@
       "magrib": "20:16",
       "magrib_jamat": "20:16",
       "isha": "21:26",
-      "isha_jamat": "22:00"
+      "isha_jamat": "21:45"
     },
     "2027-04-26": {
       "date": "2027-04-26",
@@ -1740,7 +1740,7 @@
       "magrib": "20:18",
       "magrib_jamat": "20:18",
       "isha": "21:27",
-      "isha_jamat": "22:00"
+      "isha_jamat": "21:45"
     },
     "2027-04-27": {
       "date": "2027-04-27",
@@ -1755,7 +1755,7 @@
       "magrib": "20:20",
       "magrib_jamat": "20:20",
       "isha": "21:28",
-      "isha_jamat": "22:00"
+      "isha_jamat": "21:45"
     },
     "2027-04-28": {
       "date": "2027-04-28",
@@ -1770,7 +1770,7 @@
       "magrib": "20:21",
       "magrib_jamat": "20:21",
       "isha": "21:30",
-      "isha_jamat": "22:00"
+      "isha_jamat": "21:45"
     },
     "2027-04-29": {
       "date": "2027-04-29",
@@ -1785,7 +1785,7 @@
       "magrib": "20:23",
       "magrib_jamat": "20:23",
       "isha": "21:31",
-      "isha_jamat": "22:00"
+      "isha_jamat": "21:45"
     },
     "2027-04-30": {
       "date": "2027-04-30",
@@ -1794,8 +1794,8 @@
       "sunrise": "05:35",
       "dhuhr": "13:03",
       "dhuhr_jamat": "13:30",
-      "asr": "18:02",
-      "asr_2": "18:02",
+      "asr": "18:01",
+      "asr_2": "18:01",
       "asr_jamat": "19:00",
       "magrib": "20:25",
       "magrib_jamat": "20:25",
@@ -1905,7 +1905,7 @@
       "magrib": "20:36",
       "magrib_jamat": "20:36",
       "isha": "21:42",
-      "isha_jamat": "22:15"
+      "isha_jamat": "22:00"
     },
     "2027-05-08": {
       "date": "2027-05-08",
@@ -2000,7 +2000,7 @@
     "2027-05-14": {
       "date": "2027-05-14",
       "fajr": "03:22",
-      "fajr_jamat": "04:15",
+      "fajr_jamat": "04:30",
       "sunrise": "05:11",
       "dhuhr": "13:02",
       "dhuhr_jamat": "13:30",
@@ -2010,12 +2010,12 @@
       "magrib": "20:47",
       "magrib_jamat": "20:47",
       "isha": "21:56",
-      "isha_jamat": "22:30"
+      "isha_jamat": "22:15"
     },
     "2027-05-15": {
       "date": "2027-05-15",
       "fajr": "03:21",
-      "fajr_jamat": "04:15",
+      "fajr_jamat": "04:30",
       "sunrise": "05:10",
       "dhuhr": "13:02",
       "dhuhr_jamat": "13:30",
@@ -2025,12 +2025,12 @@
       "magrib": "20:48",
       "magrib_jamat": "20:48",
       "isha": "21:57",
-      "isha_jamat": "22:30"
+      "isha_jamat": "22:15"
     },
     "2027-05-16": {
       "date": "2027-05-16",
       "fajr": "03:19",
-      "fajr_jamat": "04:15",
+      "fajr_jamat": "04:30",
       "sunrise": "05:08",
       "dhuhr": "13:02",
       "dhuhr_jamat": "13:30",
@@ -2040,12 +2040,12 @@
       "magrib": "20:50",
       "magrib_jamat": "20:50",
       "isha": "21:59",
-      "isha_jamat": "22:30"
+      "isha_jamat": "22:15"
     },
     "2027-05-17": {
       "date": "2027-05-17",
       "fajr": "03:17",
-      "fajr_jamat": "04:15",
+      "fajr_jamat": "04:30",
       "sunrise": "05:07",
       "dhuhr": "13:02",
       "dhuhr_jamat": "13:30",
@@ -2055,12 +2055,12 @@
       "magrib": "20:51",
       "magrib_jamat": "20:51",
       "isha": "22:01",
-      "isha_jamat": "22:30"
+      "isha_jamat": "22:15"
     },
     "2027-05-18": {
       "date": "2027-05-18",
       "fajr": "03:15",
-      "fajr_jamat": "04:15",
+      "fajr_jamat": "04:30",
       "sunrise": "05:05",
       "dhuhr": "13:02",
       "dhuhr_jamat": "13:30",
@@ -2069,13 +2069,13 @@
       "asr_jamat": "19:00",
       "magrib": "20:53",
       "magrib_jamat": "20:53",
-      "isha": "22:01",
-      "isha_jamat": "22:30"
+      "isha": "22:03",
+      "isha_jamat": "22:15"
     },
     "2027-05-19": {
       "date": "2027-05-19",
       "fajr": "03:14",
-      "fajr_jamat": "04:15",
+      "fajr_jamat": "04:30",
       "sunrise": "05:04",
       "dhuhr": "13:02",
       "dhuhr_jamat": "13:30",
@@ -2084,13 +2084,13 @@
       "asr_jamat": "19:00",
       "magrib": "20:54",
       "magrib_jamat": "20:54",
-      "isha": "22:03",
-      "isha_jamat": "22:30"
+      "isha": "22:04",
+      "isha_jamat": "22:15"
     },
     "2027-05-20": {
       "date": "2027-05-20",
       "fajr": "03:12",
-      "fajr_jamat": "04:15",
+      "fajr_jamat": "04:30",
       "sunrise": "05:02",
       "dhuhr": "13:02",
       "dhuhr_jamat": "13:30",
@@ -2099,8 +2099,8 @@
       "asr_jamat": "19:00",
       "magrib": "20:56",
       "magrib_jamat": "20:56",
-      "isha": "22:04",
-      "isha_jamat": "22:30"
+      "isha": "22:05",
+      "isha_jamat": "22:15"
     },
     "2027-05-21": {
       "date": "2027-05-21",
@@ -2114,7 +2114,7 @@
       "asr_jamat": "19:00",
       "magrib": "20:57",
       "magrib_jamat": "20:57",
-      "isha": "22:05",
+      "isha": "22:06",
       "isha_jamat": "22:30"
     },
     "2027-05-22": {
@@ -2129,7 +2129,7 @@
       "asr_jamat": "19:00",
       "magrib": "20:59",
       "magrib_jamat": "20:59",
-      "isha": "22:06",
+      "isha": "22:07",
       "isha_jamat": "22:30"
     },
     "2027-05-23": {
@@ -2144,7 +2144,7 @@
       "asr_jamat": "19:00",
       "magrib": "21:00",
       "magrib_jamat": "21:00",
-      "isha": "22:07",
+      "isha": "22:09",
       "isha_jamat": "22:30"
     },
     "2027-05-24": {
@@ -2279,7 +2279,7 @@
       "asr_jamat": "19:00",
       "magrib": "21:11",
       "magrib_jamat": "21:11",
-      "isha": "22:25",
+      "isha": "22:19",
       "isha_jamat": "22:30"
     },
     "2027-06-02": {
@@ -2294,7 +2294,7 @@
       "asr_jamat": "19:00",
       "magrib": "21:12",
       "magrib_jamat": "21:12",
-      "isha": "22:26",
+      "isha": "22:20",
       "isha_jamat": "22:30"
     },
     "2027-06-03": {
@@ -2309,43 +2309,43 @@
       "asr_jamat": "19:00",
       "magrib": "21:13",
       "magrib_jamat": "21:13",
-      "isha": "22:28",
+      "isha": "22:21",
       "isha_jamat": "22:30"
     },
     "2027-06-04": {
       "date": "2027-06-04",
       "fajr": "02:53",
-      "fajr_jamat": "04:00",
-      "sunrise": "04:47",
-      "dhuhr": "13:04",
-      "dhuhr_jamat": "13:30",
-      "asr": "18:32",
-      "asr_2": "18:32",
-      "asr_jamat": "19:00",
-      "magrib": "21:14",
-      "magrib_jamat": "21:14",
-      "isha": "22:29",
-      "isha_jamat": "22:45"
-    },
-    "2027-06-05": {
-      "date": "2027-06-05",
-      "fajr": "02:52",
-      "fajr_jamat": "04:00",
+      "fajr_jamat": "04:15",
       "sunrise": "04:47",
       "dhuhr": "13:04",
       "dhuhr_jamat": "13:30",
       "asr": "18:33",
       "asr_2": "18:33",
       "asr_jamat": "19:00",
+      "magrib": "21:14",
+      "magrib_jamat": "21:14",
+      "isha": "22:22",
+      "isha_jamat": "22:30"
+    },
+    "2027-06-05": {
+      "date": "2027-06-05",
+      "fajr": "02:52",
+      "fajr_jamat": "04:15",
+      "sunrise": "04:47",
+      "dhuhr": "13:04",
+      "dhuhr_jamat": "13:30",
+      "asr": "18:34",
+      "asr_2": "18:34",
+      "asr_jamat": "19:00",
       "magrib": "21:15",
       "magrib_jamat": "21:15",
-      "isha": "22:30",
+      "isha": "22:22",
       "isha_jamat": "22:45"
     },
     "2027-06-06": {
       "date": "2027-06-06",
       "fajr": "02:51",
-      "fajr_jamat": "04:00",
+      "fajr_jamat": "04:15",
       "sunrise": "04:46",
       "dhuhr": "13:04",
       "dhuhr_jamat": "13:30",
@@ -2354,13 +2354,13 @@
       "asr_jamat": "19:00",
       "magrib": "21:16",
       "magrib_jamat": "21:16",
-      "isha": "22:32",
+      "isha": "22:23",
       "isha_jamat": "22:45"
     },
     "2027-06-07": {
       "date": "2027-06-07",
       "fajr": "02:50",
-      "fajr_jamat": "04:00",
+      "fajr_jamat": "04:15",
       "sunrise": "04:46",
       "dhuhr": "13:04",
       "dhuhr_jamat": "13:30",
@@ -2369,13 +2369,13 @@
       "asr_jamat": "19:00",
       "magrib": "21:17",
       "magrib_jamat": "21:17",
-      "isha": "22:33",
+      "isha": "22:24",
       "isha_jamat": "22:45"
     },
     "2027-06-08": {
       "date": "2027-06-08",
       "fajr": "02:49",
-      "fajr_jamat": "04:00",
+      "fajr_jamat": "04:15",
       "sunrise": "04:45",
       "dhuhr": "13:05",
       "dhuhr_jamat": "13:30",
@@ -2384,13 +2384,13 @@
       "asr_jamat": "19:00",
       "magrib": "21:18",
       "magrib_jamat": "21:18",
-      "isha": "22:34",
+      "isha": "22:25",
       "isha_jamat": "22:45"
     },
     "2027-06-09": {
       "date": "2027-06-09",
       "fajr": "02:48",
-      "fajr_jamat": "04:00",
+      "fajr_jamat": "04:15",
       "sunrise": "04:45",
       "dhuhr": "13:05",
       "dhuhr_jamat": "13:30",
@@ -2399,13 +2399,13 @@
       "asr_jamat": "19:00",
       "magrib": "21:18",
       "magrib_jamat": "21:18",
-      "isha": "22:35",
+      "isha": "22:26",
       "isha_jamat": "22:45"
     },
     "2027-06-10": {
       "date": "2027-06-10",
       "fajr": "02:48",
-      "fajr_jamat": "04:00",
+      "fajr_jamat": "04:15",
       "sunrise": "04:44",
       "dhuhr": "13:05",
       "dhuhr_jamat": "13:30",
@@ -2414,13 +2414,13 @@
       "asr_jamat": "19:00",
       "magrib": "21:19",
       "magrib_jamat": "21:19",
-      "isha": "22:36",
+      "isha": "22:27",
       "isha_jamat": "22:45"
     },
     "2027-06-11": {
       "date": "2027-06-11",
       "fajr": "02:47",
-      "fajr_jamat": "04:00",
+      "fajr_jamat": "04:15",
       "sunrise": "04:44",
       "dhuhr": "13:05",
       "dhuhr_jamat": "13:30",
@@ -2429,28 +2429,28 @@
       "asr_jamat": "19:00",
       "magrib": "21:20",
       "magrib_jamat": "21:20",
-      "isha": "22:37",
+      "isha": "22:27",
       "isha_jamat": "22:45"
     },
     "2027-06-12": {
       "date": "2027-06-12",
       "fajr": "02:46",
-      "fajr_jamat": "04:00",
+      "fajr_jamat": "04:15",
       "sunrise": "04:44",
-      "dhuhr": "13:06",
+      "dhuhr": "13:05",
       "dhuhr_jamat": "13:30",
       "asr": "18:37",
       "asr_2": "18:37",
       "asr_jamat": "19:00",
       "magrib": "21:21",
       "magrib_jamat": "21:21",
-      "isha": "22:38",
+      "isha": "22:28",
       "isha_jamat": "22:45"
     },
     "2027-06-13": {
       "date": "2027-06-13",
       "fajr": "02:46",
-      "fajr_jamat": "04:00",
+      "fajr_jamat": "04:15",
       "sunrise": "04:43",
       "dhuhr": "13:06",
       "dhuhr_jamat": "13:30",
@@ -2459,13 +2459,13 @@
       "asr_jamat": "19:00",
       "magrib": "21:21",
       "magrib_jamat": "21:21",
-      "isha": "22:39",
+      "isha": "22:29",
       "isha_jamat": "22:45"
     },
     "2027-06-14": {
       "date": "2027-06-14",
       "fajr": "02:45",
-      "fajr_jamat": "04:00",
+      "fajr_jamat": "04:15",
       "sunrise": "04:43",
       "dhuhr": "13:06",
       "dhuhr_jamat": "13:30",
@@ -2474,13 +2474,13 @@
       "asr_jamat": "19:00",
       "magrib": "21:22",
       "magrib_jamat": "21:22",
-      "isha": "22:40",
+      "isha": "22:29",
       "isha_jamat": "22:45"
     },
     "2027-06-15": {
       "date": "2027-06-15",
       "fajr": "02:45",
-      "fajr_jamat": "04:00",
+      "fajr_jamat": "04:15",
       "sunrise": "04:43",
       "dhuhr": "13:06",
       "dhuhr_jamat": "13:30",
@@ -2489,13 +2489,13 @@
       "asr_jamat": "19:00",
       "magrib": "21:22",
       "magrib_jamat": "21:22",
-      "isha": "22:41",
+      "isha": "22:30",
       "isha_jamat": "22:45"
     },
     "2027-06-16": {
       "date": "2027-06-16",
       "fajr": "02:45",
-      "fajr_jamat": "04:00",
+      "fajr_jamat": "04:15",
       "sunrise": "04:43",
       "dhuhr": "13:06",
       "dhuhr_jamat": "13:30",
@@ -2504,13 +2504,13 @@
       "asr_jamat": "19:00",
       "magrib": "21:23",
       "magrib_jamat": "21:23",
-      "isha": "22:42",
+      "isha": "22:30",
       "isha_jamat": "22:45"
     },
     "2027-06-17": {
       "date": "2027-06-17",
       "fajr": "02:44",
-      "fajr_jamat": "04:00",
+      "fajr_jamat": "04:15",
       "sunrise": "04:43",
       "dhuhr": "13:06",
       "dhuhr_jamat": "13:30",
@@ -2519,13 +2519,13 @@
       "asr_jamat": "19:00",
       "magrib": "21:23",
       "magrib_jamat": "21:23",
-      "isha": "22:42",
+      "isha": "22:31",
       "isha_jamat": "22:45"
     },
     "2027-06-18": {
       "date": "2027-06-18",
       "fajr": "02:44",
-      "fajr_jamat": "04:00",
+      "fajr_jamat": "04:15",
       "sunrise": "04:43",
       "dhuhr": "13:07",
       "dhuhr_jamat": "13:30",
@@ -2534,13 +2534,13 @@
       "asr_jamat": "19:00",
       "magrib": "21:24",
       "magrib_jamat": "21:24",
-      "isha": "22:43",
+      "isha": "22:31",
       "isha_jamat": "22:45"
     },
     "2027-06-19": {
       "date": "2027-06-19",
       "fajr": "02:44",
-      "fajr_jamat": "04:00",
+      "fajr_jamat": "04:15",
       "sunrise": "04:43",
       "dhuhr": "13:07",
       "dhuhr_jamat": "13:30",
@@ -2549,28 +2549,28 @@
       "asr_jamat": "19:00",
       "magrib": "21:24",
       "magrib_jamat": "21:24",
-      "isha": "22:44",
+      "isha": "22:31",
       "isha_jamat": "22:45"
     },
     "2027-06-20": {
       "date": "2027-06-20",
       "fajr": "02:44",
-      "fajr_jamat": "04:00",
+      "fajr_jamat": "04:15",
       "sunrise": "04:43",
       "dhuhr": "13:07",
       "dhuhr_jamat": "13:30",
       "asr": "18:39",
       "asr_2": "18:39",
       "asr_jamat": "19:00",
-      "magrib": "21:25",
-      "magrib_jamat": "21:25",
-      "isha": "22:44",
+      "magrib": "21:24",
+      "magrib_jamat": "21:24",
+      "isha": "22:32",
       "isha_jamat": "22:45"
     },
     "2027-06-21": {
       "date": "2027-06-21",
       "fajr": "02:44",
-      "fajr_jamat": "04:00",
+      "fajr_jamat": "04:15",
       "sunrise": "04:43",
       "dhuhr": "13:07",
       "dhuhr_jamat": "13:30",
@@ -2579,13 +2579,13 @@
       "asr_jamat": "19:00",
       "magrib": "21:25",
       "magrib_jamat": "21:25",
-      "isha": "22:45",
+      "isha": "22:32",
       "isha_jamat": "22:45"
     },
     "2027-06-22": {
       "date": "2027-06-22",
-      "fajr": "02:43",
-      "fajr_jamat": "04:00",
+      "fajr": "02:44",
+      "fajr_jamat": "04:15",
       "sunrise": "04:43",
       "dhuhr": "13:07",
       "dhuhr_jamat": "13:30",
@@ -2594,13 +2594,13 @@
       "asr_jamat": "19:00",
       "magrib": "21:25",
       "magrib_jamat": "21:25",
-      "isha": "22:45",
+      "isha": "22:32",
       "isha_jamat": "22:45"
     },
     "2027-06-23": {
       "date": "2027-06-23",
       "fajr": "02:44",
-      "fajr_jamat": "04:00",
+      "fajr_jamat": "04:15",
       "sunrise": "04:44",
       "dhuhr": "13:08",
       "dhuhr_jamat": "13:30",
@@ -2609,13 +2609,13 @@
       "asr_jamat": "19:00",
       "magrib": "21:25",
       "magrib_jamat": "21:25",
-      "isha": "22:45",
+      "isha": "22:32",
       "isha_jamat": "22:45"
     },
     "2027-06-24": {
       "date": "2027-06-24",
       "fajr": "02:45",
-      "fajr_jamat": "04:00",
+      "fajr_jamat": "04:15",
       "sunrise": "04:44",
       "dhuhr": "13:08",
       "dhuhr_jamat": "13:30",
@@ -2624,13 +2624,13 @@
       "asr_jamat": "19:00",
       "magrib": "21:25",
       "magrib_jamat": "21:25",
-      "isha": "22:45",
+      "isha": "22:32",
       "isha_jamat": "22:45"
     },
     "2027-06-25": {
       "date": "2027-06-25",
       "fajr": "02:45",
-      "fajr_jamat": "04:00",
+      "fajr_jamat": "04:15",
       "sunrise": "04:44",
       "dhuhr": "13:08",
       "dhuhr_jamat": "13:30",
@@ -2639,13 +2639,13 @@
       "asr_jamat": "19:00",
       "magrib": "21:25",
       "magrib_jamat": "21:25",
-      "isha": "22:45",
+      "isha": "22:32",
       "isha_jamat": "22:45"
     },
     "2027-06-26": {
       "date": "2027-06-26",
       "fajr": "02:46",
-      "fajr_jamat": "04:00",
+      "fajr_jamat": "04:15",
       "sunrise": "04:45",
       "dhuhr": "13:08",
       "dhuhr_jamat": "13:30",
@@ -2654,13 +2654,13 @@
       "asr_jamat": "19:00",
       "magrib": "21:25",
       "magrib_jamat": "21:25",
-      "isha": "22:44",
+      "isha": "22:32",
       "isha_jamat": "22:45"
     },
     "2027-06-27": {
       "date": "2027-06-27",
       "fajr": "02:47",
-      "fajr_jamat": "04:00",
+      "fajr_jamat": "04:15",
       "sunrise": "04:45",
       "dhuhr": "13:09",
       "dhuhr_jamat": "13:30",
@@ -2669,13 +2669,13 @@
       "asr_jamat": "19:00",
       "magrib": "21:25",
       "magrib_jamat": "21:25",
-      "isha": "22:44",
+      "isha": "22:32",
       "isha_jamat": "22:45"
     },
     "2027-06-28": {
       "date": "2027-06-28",
       "fajr": "02:47",
-      "fajr_jamat": "04:00",
+      "fajr_jamat": "04:15",
       "sunrise": "04:46",
       "dhuhr": "13:09",
       "dhuhr_jamat": "13:30",
@@ -2684,13 +2684,13 @@
       "asr_jamat": "19:00",
       "magrib": "21:25",
       "magrib_jamat": "21:25",
-      "isha": "22:44",
+      "isha": "22:32",
       "isha_jamat": "22:45"
     },
     "2027-06-29": {
       "date": "2027-06-29",
       "fajr": "02:48",
-      "fajr_jamat": "04:00",
+      "fajr_jamat": "04:15",
       "sunrise": "04:46",
       "dhuhr": "13:09",
       "dhuhr_jamat": "13:30",
@@ -2699,13 +2699,13 @@
       "asr_jamat": "19:00",
       "magrib": "21:25",
       "magrib_jamat": "21:25",
-      "isha": "22:43",
+      "isha": "22:32",
       "isha_jamat": "22:45"
     },
     "2027-06-30": {
       "date": "2027-06-30",
       "fajr": "02:49",
-      "fajr_jamat": "04:00",
+      "fajr_jamat": "04:15",
       "sunrise": "04:47",
       "dhuhr": "13:09",
       "dhuhr_jamat": "13:30",
@@ -2714,13 +2714,13 @@
       "asr_jamat": "19:00",
       "magrib": "21:24",
       "magrib_jamat": "21:24",
-      "isha": "22:43",
+      "isha": "22:32",
       "isha_jamat": "22:45"
     },
     "2027-07-01": {
       "date": "2027-07-01",
       "fajr": "02:50",
-      "fajr_jamat": "04:00",
+      "fajr_jamat": "04:15",
       "sunrise": "04:48",
       "dhuhr": "13:09",
       "dhuhr_jamat": "13:30",
@@ -2729,7 +2729,7 @@
       "asr_jamat": "19:00",
       "magrib": "21:24",
       "magrib_jamat": "21:24",
-      "isha": "22:42",
+      "isha": "22:31",
       "isha_jamat": "22:45"
     },
     "2027-07-02": {
@@ -2744,7 +2744,7 @@
       "asr_jamat": "19:00",
       "magrib": "21:24",
       "magrib_jamat": "21:24",
-      "isha": "22:41",
+      "isha": "22:31",
       "isha_jamat": "22:45"
     },
     "2027-07-03": {
@@ -2759,7 +2759,7 @@
       "asr_jamat": "19:00",
       "magrib": "21:23",
       "magrib_jamat": "21:23",
-      "isha": "22:41",
+      "isha": "22:31",
       "isha_jamat": "22:45"
     },
     "2027-07-04": {
@@ -2774,7 +2774,7 @@
       "asr_jamat": "19:00",
       "magrib": "21:23",
       "magrib_jamat": "21:23",
-      "isha": "22:40",
+      "isha": "22:30",
       "isha_jamat": "22:45"
     },
     "2027-07-05": {
@@ -2789,7 +2789,7 @@
       "asr_jamat": "19:00",
       "magrib": "21:22",
       "magrib_jamat": "21:22",
-      "isha": "22:39",
+      "isha": "22:30",
       "isha_jamat": "22:45"
     },
     "2027-07-06": {
@@ -2804,7 +2804,7 @@
       "asr_jamat": "19:00",
       "magrib": "21:22",
       "magrib_jamat": "21:22",
-      "isha": "22:38",
+      "isha": "22:29",
       "isha_jamat": "22:45"
     },
     "2027-07-07": {
@@ -2819,7 +2819,7 @@
       "asr_jamat": "19:00",
       "magrib": "21:21",
       "magrib_jamat": "21:21",
-      "isha": "22:37",
+      "isha": "22:29",
       "isha_jamat": "22:45"
     },
     "2027-07-08": {
@@ -2834,7 +2834,7 @@
       "asr_jamat": "19:00",
       "magrib": "21:21",
       "magrib_jamat": "21:21",
-      "isha": "22:36",
+      "isha": "22:28",
       "isha_jamat": "22:45"
     },
     "2027-07-09": {
@@ -2849,7 +2849,7 @@
       "asr_jamat": "19:00",
       "magrib": "21:20",
       "magrib_jamat": "21:20",
-      "isha": "22:35",
+      "isha": "22:27",
       "isha_jamat": "22:45"
     },
     "2027-07-10": {
@@ -2864,7 +2864,7 @@
       "asr_jamat": "19:00",
       "magrib": "21:19",
       "magrib_jamat": "21:19",
-      "isha": "22:34",
+      "isha": "22:26",
       "isha_jamat": "22:45"
     },
     "2027-07-11": {
@@ -2879,7 +2879,7 @@
       "asr_jamat": "19:00",
       "magrib": "21:18",
       "magrib_jamat": "21:18",
-      "isha": "22:33",
+      "isha": "22:26",
       "isha_jamat": "22:45"
     },
     "2027-07-12": {
@@ -2889,12 +2889,12 @@
       "sunrise": "04:57",
       "dhuhr": "13:11",
       "dhuhr_jamat": "13:30",
-      "asr": "18:38",
-      "asr_2": "18:38",
+      "asr": "18:39",
+      "asr_2": "18:39",
       "asr_jamat": "19:00",
       "magrib": "21:18",
       "magrib_jamat": "21:18",
-      "isha": "22:32",
+      "isha": "22:25",
       "isha_jamat": "22:45"
     },
     "2027-07-13": {
@@ -2909,7 +2909,7 @@
       "asr_jamat": "19:00",
       "magrib": "21:17",
       "magrib_jamat": "21:17",
-      "isha": "22:31",
+      "isha": "22:24",
       "isha_jamat": "22:45"
     },
     "2027-07-14": {
@@ -2919,12 +2919,12 @@
       "sunrise": "04:59",
       "dhuhr": "13:11",
       "dhuhr_jamat": "13:30",
-      "asr": "18:37",
-      "asr_2": "18:37",
+      "asr": "18:38",
+      "asr_2": "18:38",
       "asr_jamat": "19:00",
       "magrib": "21:16",
       "magrib_jamat": "21:16",
-      "isha": "22:30",
+      "isha": "22:23",
       "isha_jamat": "22:45"
     },
     "2027-07-15": {
@@ -2934,12 +2934,12 @@
       "sunrise": "05:01",
       "dhuhr": "13:12",
       "dhuhr_jamat": "13:30",
-      "asr": "18:37",
-      "asr_2": "18:37",
+      "asr": "18:38",
+      "asr_2": "18:38",
       "asr_jamat": "19:00",
       "magrib": "21:15",
       "magrib_jamat": "21:15",
-      "isha": "22:28",
+      "isha": "22:22",
       "isha_jamat": "22:45"
     },
     "2027-07-16": {
@@ -2949,12 +2949,12 @@
       "sunrise": "05:02",
       "dhuhr": "13:12",
       "dhuhr_jamat": "13:30",
-      "asr": "18:36",
-      "asr_2": "18:36",
+      "asr": "18:37",
+      "asr_2": "18:37",
       "asr_jamat": "19:00",
       "magrib": "21:14",
       "magrib_jamat": "21:14",
-      "isha": "22:27",
+      "isha": "22:21",
       "isha_jamat": "22:30"
     },
     "2027-07-17": {
@@ -2964,12 +2964,12 @@
       "sunrise": "05:03",
       "dhuhr": "13:12",
       "dhuhr_jamat": "13:30",
-      "asr": "18:36",
-      "asr_2": "18:36",
+      "asr": "18:37",
+      "asr_2": "18:37",
       "asr_jamat": "19:00",
       "magrib": "21:13",
       "magrib_jamat": "21:13",
-      "isha": "22:26",
+      "isha": "22:20",
       "isha_jamat": "22:30"
     },
     "2027-07-18": {
@@ -2979,12 +2979,12 @@
       "sunrise": "05:04",
       "dhuhr": "13:12",
       "dhuhr_jamat": "13:30",
-      "asr": "18:35",
-      "asr_2": "18:35",
+      "asr": "18:36",
+      "asr_2": "18:36",
       "asr_jamat": "19:00",
       "magrib": "21:12",
       "magrib_jamat": "21:12",
-      "isha": "22:24",
+      "isha": "22:20",
       "isha_jamat": "22:30"
     },
     "2027-07-19": {
@@ -2994,12 +2994,12 @@
       "sunrise": "05:05",
       "dhuhr": "13:12",
       "dhuhr_jamat": "13:30",
-      "asr": "18:35",
-      "asr_2": "18:35",
+      "asr": "18:36",
+      "asr_2": "18:36",
       "asr_jamat": "19:00",
       "magrib": "21:11",
       "magrib_jamat": "21:11",
-      "isha": "22:23",
+      "isha": "22:19",
       "isha_jamat": "22:30"
     },
     "2027-07-20": {
@@ -3009,12 +3009,12 @@
       "sunrise": "05:07",
       "dhuhr": "13:12",
       "dhuhr_jamat": "13:30",
-      "asr": "18:34",
-      "asr_2": "18:34",
+      "asr": "18:35",
+      "asr_2": "18:35",
       "asr_jamat": "19:00",
       "magrib": "21:09",
       "magrib_jamat": "21:09",
-      "isha": "22:21",
+      "isha": "22:19",
       "isha_jamat": "22:30"
     },
     "2027-07-21": {
@@ -3024,12 +3024,12 @@
       "sunrise": "05:08",
       "dhuhr": "13:12",
       "dhuhr_jamat": "13:30",
-      "asr": "18:33",
-      "asr_2": "18:33",
+      "asr": "18:35",
+      "asr_2": "18:35",
       "asr_jamat": "19:00",
       "magrib": "21:08",
       "magrib_jamat": "21:08",
-      "isha": "22:20",
+      "isha": "22:18",
       "isha_jamat": "22:30"
     },
     "2027-07-22": {
@@ -3039,8 +3039,8 @@
       "sunrise": "05:09",
       "dhuhr": "13:12",
       "dhuhr_jamat": "13:30",
-      "asr": "18:33",
-      "asr_2": "18:33",
+      "asr": "18:34",
+      "asr_2": "18:34",
       "asr_jamat": "19:00",
       "magrib": "21:07",
       "magrib_jamat": "21:07",
@@ -3054,8 +3054,8 @@
       "sunrise": "05:11",
       "dhuhr": "13:12",
       "dhuhr_jamat": "13:30",
-      "asr": "18:32",
-      "asr_2": "18:32",
+      "asr": "18:33",
+      "asr_2": "18:33",
       "asr_jamat": "19:00",
       "magrib": "21:06",
       "magrib_jamat": "21:06",
@@ -3069,8 +3069,8 @@
       "sunrise": "05:12",
       "dhuhr": "13:12",
       "dhuhr_jamat": "13:30",
-      "asr": "18:31",
-      "asr_2": "18:31",
+      "asr": "18:32",
+      "asr_2": "18:32",
       "asr_jamat": "19:00",
       "magrib": "21:04",
       "magrib_jamat": "21:04",
@@ -3084,8 +3084,8 @@
       "sunrise": "05:13",
       "dhuhr": "13:12",
       "dhuhr_jamat": "13:30",
-      "asr": "18:30",
-      "asr_2": "18:30",
+      "asr": "18:31",
+      "asr_2": "18:31",
       "asr_jamat": "19:00",
       "magrib": "21:03",
       "magrib_jamat": "21:03",
@@ -3099,8 +3099,8 @@
       "sunrise": "05:15",
       "dhuhr": "13:12",
       "dhuhr_jamat": "13:30",
-      "asr": "18:29",
-      "asr_2": "18:29",
+      "asr": "18:30",
+      "asr_2": "18:30",
       "asr_jamat": "19:00",
       "magrib": "21:02",
       "magrib_jamat": "21:02",
@@ -3260,7 +3260,7 @@
     "2027-08-06": {
       "date": "2027-08-06",
       "fajr": "03:44",
-      "fajr_jamat": "04:45",
+      "fajr_jamat": "05:00",
       "sunrise": "05:31",
       "dhuhr": "13:12",
       "dhuhr_jamat": "13:30",
@@ -3275,9 +3275,9 @@
     "2027-08-07": {
       "date": "2027-08-07",
       "fajr": "03:46",
-      "fajr_jamat": "04:45",
+      "fajr_jamat": "05:00",
       "sunrise": "05:33",
-      "dhuhr": "13:11",
+      "dhuhr": "13:12",
       "dhuhr_jamat": "13:30",
       "asr": "18:19",
       "asr_2": "18:19",
@@ -3290,7 +3290,7 @@
     "2027-08-08": {
       "date": "2027-08-08",
       "fajr": "03:48",
-      "fajr_jamat": "04:45",
+      "fajr_jamat": "05:00",
       "sunrise": "05:34",
       "dhuhr": "13:11",
       "dhuhr_jamat": "13:30",
@@ -3305,7 +3305,7 @@
     "2027-08-09": {
       "date": "2027-08-09",
       "fajr": "03:50",
-      "fajr_jamat": "04:45",
+      "fajr_jamat": "05:00",
       "sunrise": "05:36",
       "dhuhr": "13:11",
       "dhuhr_jamat": "13:30",
@@ -3320,7 +3320,7 @@
     "2027-08-10": {
       "date": "2027-08-10",
       "fajr": "03:52",
-      "fajr_jamat": "04:45",
+      "fajr_jamat": "05:00",
       "sunrise": "05:37",
       "dhuhr": "13:11",
       "dhuhr_jamat": "13:30",
@@ -3335,7 +3335,7 @@
     "2027-08-11": {
       "date": "2027-08-11",
       "fajr": "03:54",
-      "fajr_jamat": "04:45",
+      "fajr_jamat": "05:00",
       "sunrise": "05:39",
       "dhuhr": "13:11",
       "dhuhr_jamat": "13:30",
@@ -3350,7 +3350,7 @@
     "2027-08-12": {
       "date": "2027-08-12",
       "fajr": "03:55",
-      "fajr_jamat": "04:45",
+      "fajr_jamat": "05:00",
       "sunrise": "05:41",
       "dhuhr": "13:11",
       "dhuhr_jamat": "13:30",
@@ -3517,7 +3517,7 @@
       "fajr": "04:16",
       "fajr_jamat": "05:15",
       "sunrise": "05:58",
-      "dhuhr": "13:08",
+      "dhuhr": "13:09",
       "dhuhr_jamat": "13:30",
       "asr": "17:57",
       "asr_2": "17:57",
@@ -3562,7 +3562,7 @@
       "fajr": "04:22",
       "fajr_jamat": "05:15",
       "sunrise": "06:03",
-      "dhuhr": "13:07",
+      "dhuhr": "13:08",
       "dhuhr_jamat": "13:30",
       "asr": "17:52",
       "asr_2": "17:52",
@@ -3581,7 +3581,7 @@
       "dhuhr_jamat": "13:30",
       "asr": "17:51",
       "asr_2": "17:51",
-      "asr_jamat": "18:15",
+      "asr_jamat": "18:00",
       "magrib": "20:02",
       "magrib_jamat": "20:02",
       "isha": "21:13",
@@ -3596,7 +3596,7 @@
       "dhuhr_jamat": "13:30",
       "asr": "17:49",
       "asr_2": "17:49",
-      "asr_jamat": "18:15",
+      "asr_jamat": "18:00",
       "magrib": "20:00",
       "magrib_jamat": "20:00",
       "isha": "21:11",
@@ -3611,7 +3611,7 @@
       "dhuhr_jamat": "13:30",
       "asr": "17:47",
       "asr_2": "17:47",
-      "asr_jamat": "18:15",
+      "asr_jamat": "18:00",
       "magrib": "19:58",
       "magrib_jamat": "19:58",
       "isha": "21:09",
@@ -3626,7 +3626,7 @@
       "dhuhr_jamat": "13:30",
       "asr": "17:46",
       "asr_2": "17:46",
-      "asr_jamat": "18:15",
+      "asr_jamat": "18:00",
       "magrib": "19:55",
       "magrib_jamat": "19:55",
       "isha": "21:07",
@@ -3641,7 +3641,7 @@
       "dhuhr_jamat": "13:30",
       "asr": "17:44",
       "asr_2": "17:44",
-      "asr_jamat": "18:15",
+      "asr_jamat": "18:00",
       "magrib": "19:53",
       "magrib_jamat": "19:53",
       "isha": "21:05",
@@ -3656,7 +3656,7 @@
       "dhuhr_jamat": "13:30",
       "asr": "17:42",
       "asr_2": "17:42",
-      "asr_jamat": "18:15",
+      "asr_jamat": "18:00",
       "magrib": "19:51",
       "magrib_jamat": "19:51",
       "isha": "21:03",
@@ -3671,7 +3671,7 @@
       "dhuhr_jamat": "13:30",
       "asr": "17:41",
       "asr_2": "17:41",
-      "asr_jamat": "18:15",
+      "asr_jamat": "18:00",
       "magrib": "19:49",
       "magrib_jamat": "19:49",
       "isha": "21:01",
@@ -3680,13 +3680,13 @@
     "2027-09-03": {
       "date": "2027-09-03",
       "fajr": "04:37",
-      "fajr_jamat": "05:30",
+      "fajr_jamat": "05:45",
       "sunrise": "06:16",
       "dhuhr": "13:05",
       "dhuhr_jamat": "13:30",
       "asr": "17:39",
       "asr_2": "17:39",
-      "asr_jamat": "18:15",
+      "asr_jamat": "18:00",
       "magrib": "19:47",
       "magrib_jamat": "19:47",
       "isha": "20:59",
@@ -3695,13 +3695,13 @@
     "2027-09-04": {
       "date": "2027-09-04",
       "fajr": "04:39",
-      "fajr_jamat": "05:30",
+      "fajr_jamat": "05:45",
       "sunrise": "06:17",
       "dhuhr": "13:05",
       "dhuhr_jamat": "13:30",
       "asr": "17:37",
       "asr_2": "17:37",
-      "asr_jamat": "18:15",
+      "asr_jamat": "18:00",
       "magrib": "19:44",
       "magrib_jamat": "19:44",
       "isha": "20:57",
@@ -3710,13 +3710,13 @@
     "2027-09-05": {
       "date": "2027-09-05",
       "fajr": "04:41",
-      "fajr_jamat": "05:30",
+      "fajr_jamat": "05:45",
       "sunrise": "06:19",
       "dhuhr": "13:05",
       "dhuhr_jamat": "13:30",
       "asr": "17:35",
       "asr_2": "17:35",
-      "asr_jamat": "18:15",
+      "asr_jamat": "18:00",
       "magrib": "19:42",
       "magrib_jamat": "19:42",
       "isha": "20:55",
@@ -3725,13 +3725,13 @@
     "2027-09-06": {
       "date": "2027-09-06",
       "fajr": "04:43",
-      "fajr_jamat": "05:30",
+      "fajr_jamat": "05:45",
       "sunrise": "06:20",
       "dhuhr": "13:04",
       "dhuhr_jamat": "13:30",
       "asr": "17:34",
       "asr_2": "17:34",
-      "asr_jamat": "18:15",
+      "asr_jamat": "18:00",
       "magrib": "19:40",
       "magrib_jamat": "19:40",
       "isha": "20:53",
@@ -3740,13 +3740,13 @@
     "2027-09-07": {
       "date": "2027-09-07",
       "fajr": "04:44",
-      "fajr_jamat": "05:30",
+      "fajr_jamat": "05:45",
       "sunrise": "06:22",
       "dhuhr": "13:04",
       "dhuhr_jamat": "13:30",
       "asr": "17:32",
       "asr_2": "17:32",
-      "asr_jamat": "18:15",
+      "asr_jamat": "18:00",
       "magrib": "19:38",
       "magrib_jamat": "19:38",
       "isha": "20:51",
@@ -3755,13 +3755,13 @@
     "2027-09-08": {
       "date": "2027-09-08",
       "fajr": "04:46",
-      "fajr_jamat": "05:30",
+      "fajr_jamat": "05:45",
       "sunrise": "06:24",
       "dhuhr": "13:04",
       "dhuhr_jamat": "13:30",
       "asr": "17:30",
       "asr_2": "17:30",
-      "asr_jamat": "18:15",
+      "asr_jamat": "18:00",
       "magrib": "19:35",
       "magrib_jamat": "19:35",
       "isha": "20:49",
@@ -3770,13 +3770,13 @@
     "2027-09-09": {
       "date": "2027-09-09",
       "fajr": "04:48",
-      "fajr_jamat": "05:30",
+      "fajr_jamat": "05:45",
       "sunrise": "06:25",
       "dhuhr": "13:03",
       "dhuhr_jamat": "13:30",
       "asr": "17:28",
       "asr_2": "17:28",
-      "asr_jamat": "18:15",
+      "asr_jamat": "18:00",
       "magrib": "19:33",
       "magrib_jamat": "19:33",
       "isha": "20:47",
@@ -3896,7 +3896,7 @@
       "dhuhr_jamat": "13:30",
       "asr": "17:13",
       "asr_2": "17:13",
-      "asr_jamat": "17:30",
+      "asr_jamat": "18:00",
       "magrib": "19:15",
       "magrib_jamat": "19:15",
       "isha": "20:31",
@@ -3911,7 +3911,7 @@
       "dhuhr_jamat": "13:30",
       "asr": "17:11",
       "asr_2": "17:11",
-      "asr_jamat": "17:30",
+      "asr_jamat": "18:00",
       "magrib": "19:12",
       "magrib_jamat": "19:12",
       "isha": "20:29",
@@ -3926,7 +3926,7 @@
       "dhuhr_jamat": "13:30",
       "asr": "17:09",
       "asr_2": "17:09",
-      "asr_jamat": "17:30",
+      "asr_jamat": "18:00",
       "magrib": "19:10",
       "magrib_jamat": "19:10",
       "isha": "20:27",
@@ -3941,7 +3941,7 @@
       "dhuhr_jamat": "13:30",
       "asr": "17:07",
       "asr_2": "17:07",
-      "asr_jamat": "17:30",
+      "asr_jamat": "18:00",
       "magrib": "19:08",
       "magrib_jamat": "19:08",
       "isha": "20:25",
@@ -3956,7 +3956,7 @@
       "dhuhr_jamat": "13:30",
       "asr": "17:05",
       "asr_2": "17:05",
-      "asr_jamat": "17:30",
+      "asr_jamat": "18:00",
       "magrib": "19:05",
       "magrib_jamat": "19:05",
       "isha": "20:22",
@@ -3971,7 +3971,7 @@
       "dhuhr_jamat": "13:30",
       "asr": "17:04",
       "asr_2": "17:04",
-      "asr_jamat": "17:30",
+      "asr_jamat": "18:00",
       "magrib": "19:03",
       "magrib_jamat": "19:03",
       "isha": "20:20",
@@ -3986,7 +3986,7 @@
       "dhuhr_jamat": "13:30",
       "asr": "17:02",
       "asr_2": "17:02",
-      "asr_jamat": "17:30",
+      "asr_jamat": "18:00",
       "magrib": "19:01",
       "magrib_jamat": "19:01",
       "isha": "20:18",
@@ -4057,7 +4057,7 @@
       "fajr": "05:22",
       "fajr_jamat": "06:15",
       "sunrise": "06:56",
-      "dhuhr": "12:56",
+      "dhuhr": "12:57",
       "dhuhr_jamat": "13:30",
       "asr": "16:52",
       "asr_2": "16:52",
@@ -4205,7 +4205,7 @@
     "2027-10-08": {
       "date": "2027-10-08",
       "fajr": "05:37",
-      "fajr_jamat": "06:30",
+      "fajr_jamat": "06:15",
       "sunrise": "07:12",
       "dhuhr": "12:53",
       "dhuhr_jamat": "13:30",
@@ -4421,7 +4421,7 @@
       "dhuhr_jamat": "13:30",
       "asr": "16:04",
       "asr_2": "16:04",
-      "asr_jamat": "16:45",
+      "asr_jamat": "16:30",
       "magrib": "17:57",
       "magrib_jamat": "17:57",
       "isha": "19:21",
@@ -4436,7 +4436,7 @@
       "dhuhr_jamat": "13:30",
       "asr": "16:02",
       "asr_2": "16:02",
-      "asr_jamat": "16:45",
+      "asr_jamat": "16:30",
       "magrib": "17:55",
       "magrib_jamat": "17:55",
       "isha": "19:19",
@@ -4451,7 +4451,7 @@
       "dhuhr_jamat": "13:30",
       "asr": "16:01",
       "asr_2": "16:01",
-      "asr_jamat": "16:45",
+      "asr_jamat": "16:30",
       "magrib": "17:53",
       "magrib_jamat": "17:53",
       "isha": "19:18",
@@ -4466,7 +4466,7 @@
       "dhuhr_jamat": "13:30",
       "asr": "15:59",
       "asr_2": "15:59",
-      "asr_jamat": "16:45",
+      "asr_jamat": "16:30",
       "magrib": "17:51",
       "magrib_jamat": "17:51",
       "isha": "19:16",
@@ -4481,7 +4481,7 @@
       "dhuhr_jamat": "13:30",
       "asr": "15:57",
       "asr_2": "15:57",
-      "asr_jamat": "16:45",
+      "asr_jamat": "16:30",
       "magrib": "17:49",
       "magrib_jamat": "17:49",
       "isha": "19:14",
@@ -4496,7 +4496,7 @@
       "dhuhr_jamat": "13:30",
       "asr": "15:55",
       "asr_2": "15:55",
-      "asr_jamat": "16:45",
+      "asr_jamat": "16:30",
       "magrib": "17:47",
       "magrib_jamat": "17:47",
       "isha": "19:12",
@@ -4507,11 +4507,11 @@
       "fajr": "06:10",
       "fajr_jamat": "06:30",
       "sunrise": "07:46",
-      "dhuhr": "12:49",
+      "dhuhr": "12:50",
       "dhuhr_jamat": "13:30",
       "asr": "15:53",
       "asr_2": "15:53",
-      "asr_jamat": "16:45",
+      "asr_jamat": "16:30",
       "magrib": "17:45",
       "magrib_jamat": "17:45",
       "isha": "19:11",
@@ -4526,7 +4526,7 @@
       "dhuhr_jamat": "13:30",
       "asr": "15:51",
       "asr_2": "15:51",
-      "asr_jamat": "16:45",
+      "asr_jamat": "16:30",
       "magrib": "17:43",
       "magrib_jamat": "17:43",
       "isha": "19:09",
@@ -4541,7 +4541,7 @@
       "dhuhr_jamat": "13:30",
       "asr": "15:50",
       "asr_2": "15:50",
-      "asr_jamat": "16:45",
+      "asr_jamat": "16:30",
       "magrib": "17:41",
       "magrib_jamat": "17:41",
       "isha": "19:07",
@@ -4625,7 +4625,7 @@
     "2027-11-05": {
       "date": "2027-11-05",
       "fajr": "05:23",
-      "fajr_jamat": "06:15",
+      "fajr_jamat": "06:30",
       "sunrise": "07:00",
       "dhuhr": "11:49",
       "dhuhr_jamat": "13:00",
@@ -4640,7 +4640,7 @@
     "2027-11-06": {
       "date": "2027-11-06",
       "fajr": "05:25",
-      "fajr_jamat": "06:15",
+      "fajr_jamat": "06:30",
       "sunrise": "07:02",
       "dhuhr": "11:49",
       "dhuhr_jamat": "13:00",
@@ -4655,7 +4655,7 @@
     "2027-11-07": {
       "date": "2027-11-07",
       "fajr": "05:26",
-      "fajr_jamat": "06:15",
+      "fajr_jamat": "06:30",
       "sunrise": "07:04",
       "dhuhr": "11:49",
       "dhuhr_jamat": "13:00",
@@ -4670,7 +4670,7 @@
     "2027-11-08": {
       "date": "2027-11-08",
       "fajr": "05:28",
-      "fajr_jamat": "06:15",
+      "fajr_jamat": "06:30",
       "sunrise": "07:06",
       "dhuhr": "11:49",
       "dhuhr_jamat": "13:00",
@@ -4685,7 +4685,7 @@
     "2027-11-09": {
       "date": "2027-11-09",
       "fajr": "05:30",
-      "fajr_jamat": "06:15",
+      "fajr_jamat": "06:30",
       "sunrise": "07:07",
       "dhuhr": "11:49",
       "dhuhr_jamat": "13:00",
@@ -4700,7 +4700,7 @@
     "2027-11-10": {
       "date": "2027-11-10",
       "fajr": "05:31",
-      "fajr_jamat": "06:15",
+      "fajr_jamat": "06:30",
       "sunrise": "07:09",
       "dhuhr": "11:50",
       "dhuhr_jamat": "13:00",
@@ -4715,7 +4715,7 @@
     "2027-11-11": {
       "date": "2027-11-11",
       "fajr": "05:33",
-      "fajr_jamat": "06:15",
+      "fajr_jamat": "06:30",
       "sunrise": "07:11",
       "dhuhr": "11:50",
       "dhuhr_jamat": "13:00",
@@ -4736,7 +4736,7 @@
       "dhuhr_jamat": "13:00",
       "asr": "14:29",
       "asr_2": "14:29",
-      "asr_jamat": "14:45",
+      "asr_jamat": "15:00",
       "magrib": "16:19",
       "magrib_jamat": "16:19",
       "isha": "17:49",
@@ -4751,7 +4751,7 @@
       "dhuhr_jamat": "13:00",
       "asr": "14:27",
       "asr_2": "14:27",
-      "asr_jamat": "14:45",
+      "asr_jamat": "15:00",
       "magrib": "16:18",
       "magrib_jamat": "16:18",
       "isha": "17:47",
@@ -4766,7 +4766,7 @@
       "dhuhr_jamat": "13:00",
       "asr": "14:26",
       "asr_2": "14:26",
-      "asr_jamat": "14:45",
+      "asr_jamat": "15:00",
       "magrib": "16:16",
       "magrib_jamat": "16:16",
       "isha": "17:46",
@@ -4781,7 +4781,7 @@
       "dhuhr_jamat": "13:00",
       "asr": "14:25",
       "asr_2": "14:25",
-      "asr_jamat": "14:45",
+      "asr_jamat": "15:00",
       "magrib": "16:15",
       "magrib_jamat": "16:15",
       "isha": "17:45",
@@ -4796,7 +4796,7 @@
       "dhuhr_jamat": "13:00",
       "asr": "14:23",
       "asr_2": "14:23",
-      "asr_jamat": "14:45",
+      "asr_jamat": "15:00",
       "magrib": "16:14",
       "magrib_jamat": "16:14",
       "isha": "17:44",
@@ -4811,7 +4811,7 @@
       "dhuhr_jamat": "13:00",
       "asr": "14:22",
       "asr_2": "14:22",
-      "asr_jamat": "14:45",
+      "asr_jamat": "15:00",
       "magrib": "16:12",
       "magrib_jamat": "16:12",
       "isha": "17:43",
@@ -4826,7 +4826,7 @@
       "dhuhr_jamat": "13:00",
       "asr": "14:21",
       "asr_2": "14:21",
-      "asr_jamat": "14:45",
+      "asr_jamat": "15:00",
       "magrib": "16:11",
       "magrib_jamat": "16:11",
       "isha": "17:42",
@@ -4989,8 +4989,8 @@
       "sunrise": "07:40",
       "dhuhr": "11:54",
       "dhuhr_jamat": "13:00",
-      "asr": "14:10",
-      "asr_2": "14:10",
+      "asr": "14:11",
+      "asr_2": "14:11",
       "asr_jamat": "14:45",
       "magrib": "16:00",
       "magrib_jamat": "16:00",
@@ -5004,8 +5004,8 @@
       "sunrise": "07:42",
       "dhuhr": "11:54",
       "dhuhr_jamat": "13:00",
-      "asr": "14:10",
-      "asr_2": "14:10",
+      "asr": "14:11",
+      "asr_2": "14:11",
       "asr_jamat": "14:45",
       "magrib": "15:59",
       "magrib_jamat": "15:59",
@@ -5024,7 +5024,7 @@
       "asr_jamat": "14:45",
       "magrib": "15:58",
       "magrib_jamat": "15:58",
-      "isha": "17:32",
+      "isha": "17:33",
       "isha_jamat": "19:00"
     },
     "2027-12-02": {
@@ -5069,7 +5069,7 @@
       "asr_jamat": "14:45",
       "magrib": "15:57",
       "magrib_jamat": "15:57",
-      "isha": "17:31",
+      "isha": "17:32",
       "isha_jamat": "19:00"
     },
     "2027-12-05": {
